@@ -114,6 +114,14 @@ details[open] .faq-sign { transform: rotate(45deg); }
 
 input, select, textarea { font: inherit; scroll-margin-top: 112px; }
 [id] { scroll-margin-top: 88px; }
+/* Below lg the wheel is sticky under the header: keep focused picker controls clear of it (audit K-19) */
+@media (max-width: 1023px) {
+  .picker-control { scroll-margin-top: 400px; }
+}
+/* Below md a fixed action bar covers the bottom ~80px: keep focused controls above it */
+@media (max-width: 767px) {
+  html { scroll-padding-bottom: 96px; }
+}
 
 }
 

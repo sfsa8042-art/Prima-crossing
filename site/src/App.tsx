@@ -85,7 +85,7 @@ function Picker({ style, color, setStyle, setColor }: PickerProps) {
                 value={s.id}
                 checked={style === s.id}
                 onChange={() => setStyle(s.id)}
-                className="absolute opacity-0"
+                className="picker-control absolute opacity-0"
               />
               {s.label}
             </label>
@@ -106,7 +106,7 @@ function Picker({ style, color, setStyle, setColor }: PickerProps) {
                 value={c.name}
                 checked={color === c.name}
                 onChange={() => setColor(c.name)}
-                className="peer absolute opacity-0"
+                className="picker-control peer absolute opacity-0"
               />
               <span
                 aria-hidden
@@ -243,7 +243,7 @@ function Made({ color }: { color: ColorName }) {
         <h2 id="made-title" className="display text-[clamp(44px,6vw,68px)]">How it's made</h2>
         <p className="mt-4 max-w-[62ch] text-[19px] text-steel">
           The colored stripes are a clean-cut, high-quality liquid rubber coating on the tire's sidewall. There are three
-          styles to choose from.
+          styles to pick from on the wheel; the 175/70R14 set also comes as a two-color combo.
         </p>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {STYLES.map((s) => (
@@ -288,22 +288,16 @@ function Photos() {
   )
 }
 
-type Errors = Partial<Record<'name' | 'contact' | 'size', string>>
+type Errors = Partial<Record<'name' | 'contact' | 'email' | 'size', string>>
 
-function RequestForm({ preset, presetKey }: { preset: string; presetKey: number }) {
+type ComboProps = { pick: string; combo: string; edited: boolean; onEdit: (v: string) => void; onUsePick: () => void }
+
+function RequestForm({ pick, combo, edited, onEdit, onUsePick }: ComboProps) {
   const id = useId()
   const [errors, setErrors] = useState<Errors>({})
   const [sent, setSent] = useState(false)
-  const comboRef = useRef<HTMLInputElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    // Only the combo field follows the picker; the user's own notes are never overwritten (audit K-03)
-    if (presetKey > 0 && comboRef.current) {
-      comboRef.current.value = preset
-      setSent(false)
-    }
-  }, [preset, presetKey])
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -312,7 +306,7 @@ function RequestForm({ preset, presetKey }: { preset: string; presetKey: number 
     if (!String(f.get('name')).trim()) next.name = 'Enter your name.'
     const email = String(f.get('email')).trim()
     if (!String(f.get('phone')).trim() && !email) next.contact = 'Enter a phone number or an e-mail address so Kustom Tires can reply.'
-    else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.contact = 'Check the e-mail address. It should look like name@example.com.'
+    else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = 'Check the e-mail address. It should look like name@example.com.'
     if (!f.get('size')) next.size = 'Choose a tire size, or pick "Other size" and add it in the notes.'
     setErrors(next)
     if (Object.keys(next).length === 0) {
@@ -359,10 +353,11 @@ function RequestForm({ preset, presetKey }: { preset: string; presetKey: number 
         </div>
         <div>
           <label className="mt-4 block font-semibold" htmlFor={`${id}-email`}>E-mail</label>
-          <input id={`${id}-email`} name="email" type="email" autoComplete="email" className={field} aria-invalid={!!errors.contact} aria-describedby={errors.contact ? `${id}-contact-err` : undefined} />
+          <input id={`${id}-email`} name="email" type="email" autoComplete="email" className={field} aria-invalid={!!errors.contact || !!errors.email} aria-describedby={errors.contact ? `${id}-contact-err` : errors.email ? `${id}-email-err` : undefined} />
         </div>
       </div>
       {err('contact')}
+      {err('email')}
       <label className="mt-4 block font-semibold" htmlFor={`${id}-size`}>Tire size</label>
       <select id={`${id}-size`} name="size" defaultValue="" className={`${field} [&>option]:text-rubber`} aria-invalid={!!errors.size} aria-describedby={errors.size ? `${id}-size-err` : undefined}>
         <option value="" disabled>Choose a size</option>
@@ -372,8 +367,19 @@ function RequestForm({ preset, presetKey }: { preset: string; presetKey: number 
       </select>
       {err('size')}
       <label className="mt-4 block font-semibold" htmlFor={`${id}-combo`}>Style and color</label>
-      <input id={`${id}-combo`} ref={comboRef} name="combo" defaultValue={preset} className={field} aria-describedby={`${id}-combo-hint`} />
-      <p id={`${id}-combo-hint`} className="mt-2 text-sm text-wall/85">Filled in from the wheel above. You can change it.</p>
+      <input id={`${id}-combo`} name="combo" value={combo} onChange={(e) => onEdit(e.target.value)} className={field} aria-describedby={`${id}-combo-hint`} />
+      <div id={`${id}-combo-hint`} className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-wall/85">
+        {edited && combo !== pick ? (
+          <>
+            <span>Your wheel pick is now: {pick}.</span>
+            <button type="button" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" onClick={onUsePick}>
+              Use my current pick
+            </button>
+          </>
+        ) : (
+          <span>Follows your picks on the wheel above. You can type your own.</span>
+        )}
+      </div>
       <label className="mt-4 block font-semibold" htmlFor={`${id}-notes`}>Notes</label>
       <textarea id={`${id}-notes`} name="notes" rows={3} className={field} placeholder="Two colors, other sizes, questions" />
       <button type="submit" className="btn btn-light mt-6 w-full sm:w-auto">Send request</button>
@@ -381,7 +387,7 @@ function RequestForm({ preset, presetKey }: { preset: string; presetKey: number 
   )
 }
 
-function Request({ preset, presetKey }: { preset: string; presetKey: number }) {
+function Request(props: ComboProps) {
   return (
     <section id="request" aria-labelledby="request-title" className="on-dark bg-oxblood py-16 text-wall md:py-24">
       <div className="container-k grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
@@ -400,7 +406,7 @@ function Request({ preset, presetKey }: { preset: string; presetKey: number }) {
             </a>
           </p>
         </div>
-        <RequestForm preset={preset} presetKey={presetKey} />
+        <RequestForm {...props} />
       </div>
     </section>
   )
@@ -485,17 +491,20 @@ function MobileBar() {
 export default function App() {
   const [style, setStyle] = useState<StyleId>('stripe')
   const [color, setColor] = useState<ColorName>('Red')
-  const [presetKey, setPresetKey] = useState(0)
+  const [comboText, setComboText] = useState('')
+  const [comboEdited, setComboEdited] = useState(false)
 
   useEffect(() => {
     document.documentElement.style.setProperty('--stripe', style === 'enlarged' ? '#B9BDC4' : hexOf(color))
   }, [style, color])
 
   const styleLabel = STYLES.find((s) => s.id === style)!.label
-  const preset = style === 'enlarged' ? `${styleLabel}` : `${styleLabel}, ${color}`
+  const pick = style === 'enlarged' ? `${styleLabel}` : `${styleLabel}, ${color}`
+  // The combo field follows the picker until the visitor types in it (audit K-17, K-18)
+  const combo = comboEdited ? comboText : pick
 
   function onRequest() {
-    setPresetKey((k) => k + 1)
+    setComboEdited(false)
     document.getElementById('request')?.scrollIntoView()
     requestAnimationFrame(() => document.querySelector<HTMLInputElement>('#request input[name="name"]')?.focus({ preventScroll: true }))
   }
@@ -512,7 +521,13 @@ export default function App() {
         <Sets />
         <Made color={color} />
         <Photos />
-        <Request preset={preset} presetKey={presetKey} />
+        <Request
+          pick={pick}
+          combo={combo}
+          edited={comboEdited}
+          onEdit={(v) => { setComboText(v); setComboEdited(true) }}
+          onUsePick={() => setComboEdited(false)}
+        />
         <Faq />
         <Contact />
       </main>

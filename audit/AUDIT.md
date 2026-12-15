@@ -106,3 +106,75 @@ Checks that passed (no issue raised):
 | Adjustment | | +5: compliance with the brief's hard rules is clean (no photos, noindex, visible concept label, a truly simulated form, prices matching the register to the dollar), and accessibility and distinctiveness are clearly above typical concept work |
 
 **Score: 64 / 100.** No release blockers. Fix K-01 (the strips currently undermine the "How it's made" section) and K-02 (unverified claim in the hero) before showing this to the client, then K-03.
+
+## Pass 1 re-audit (independent reviewer)
+
+### Method
+
+- Re-read `research/RESEARCH.md` §1.3. The price register has been corrected: both sets that the earlier draft called "sold out" are listed as available, and a Phase 9 correction note was added.
+- Independently fetched `https://www.kustomtires.com/products.json` on 2026-12-15:
+  - every variant of all 5 products is `available: true`, except **Mustard** on the Travelstar custom-whitewall set (`available: false`);
+  - the prices are 550/580/580/550/625, exactly as on the page.
+- Viewed `audit/screenshots/pass-1/home-*-after.png`.
+- Re-ran on the live page:
+  - the DOM, metadata, link and console dump;
+  - the contrast sweep;
+  - overflow at 390, 768, 1440 and 1920;
+  - the keyboard pass, including reverse (Shift+Tab) order;
+  - the form flows (empty, invalid e-mail, valid, prefill, notes) and the picker edge cases (White, Enlarged whitewall).
+- Viewed the mobile sticky wheel while scrolling at 390×844 and 390×667.
+- Working screenshots are in `/tmp/claude-0/s/706719143867/scratchpad/audit/p1-*.png`.
+
+### Status of baseline issues
+
+| id | claim | status | evidence |
+|---|---|---|---|
+| K-01 | strips inside a rubber band; seam hairlines on the wheel | **fixed** | The strips now sit in a black band, so the whitewall reads clearly in every style. With the White color, a hairline separates the stripe from the whitewall in the strips, and thin seams keep the ring visible on the hero wheel (faint but legible). |
+| K-02 | "hand-finished" removed | **fixed** | The hero now reads "…for 13" and 14" lowrider tires, from Kustom Tires in Scottsdale, Arizona." No "hand" claim remains; the placeholder now asks "how the stripes are applied". |
+| K-03 | separate "Style and color" field; Notes never overwritten | **partly** | Notes are preserved after "Request this combo" (verified: "My notes: 4 tires" survived). The new field has its own sync problems; see the new issues K-17 and K-18. |
+| K-04 | scroll-margin on form fields | **fixed** | After an empty submit, Name gets focus at top 277px with the header bottom at 73px (1440), and at 442px (390). The label is visible. |
+| K-05 | e-mail format validated | **fixed** (new side issue K-20) | "bad" is rejected with "Check the e-mail address. It should look like name@example.com." |
+| K-06 | "Request a set" in header and mobile bar | **fixed** (remaining part reclassified as optional) | The header at all widths and the mobile bar both say "Request a set". "Shop sets" still scrolls in-page to the price board, which holds the store links; that is acceptable and now optional. |
+| K-07 | not changed (by design) | **not fixed** | There is still no section nav at 768. "View this set" no longer wraps there. Remains minor. |
+| K-08 | Mustard note; sold-out premise wrong | **fixed / sold-out part invalid** | "Mustard was listed as unavailable when observed." is shown in the Travelstar stripe row. The live products.json confirms both sets are available, and the corrected register agrees. The baseline sold-out finding came from the uncorrected register and is withdrawn. The baseline fact-check rows saying "Sold out" are superseded. |
+| K-09 | observed/TBC under the hero price | **fixed** | "Set prices as published on kustomtires.com, observed 15 Dec 2026, to be confirmed." (13px, 6.92:1). |
+| K-10 | unsourced phrase removed; band drawn approximately | **partly** | "Measured off the rim edge" is gone, and the caption says the solid band is drawn approximately. "There are three styles to choose from" still sits beside a price board that also sells a two-color combo, which has no explainer. Remains minor. |
+| K-11 | compact photo slots on mobile | **fixed** | At 390 the slots are three short rows with a thumbnail ring and label instead of three tall boxes. |
+| K-12 | Facebook placeholder | **fixed** | "Facebook [[PLACEHOLDER: confirm the official Facebook page]]". |
+| K-13 | sticky mobile wheel | **fixed, with a regression** | At 390×844 the wheel stays pinned under the header while both swatch rows and the CTAs are in view. At 390×667 the second row is partly behind the bar but usable. This introduced K-19. |
+| K-14 | robots.txt | **partly** | `/robots.txt` now returns `User-agent: * / Disallow: /`. og:image and canonical are still missing (optional). |
+| K-15 | not changed | **not fixed** | Optional; unchanged. |
+| K-16 | voice line | **fixed** (optional) | "Low and slow, all over the Valley." in the contact section. The Valley claim matches the S6 service area. |
+
+Checks unchanged or still passing:
+- All text pairs meet AA (minimum 6.92:1).
+- No console errors.
+- No external or non-GET requests on any form path; the form still sends nothing.
+- No horizontal overflow at any of the four widths.
+- No business photos are used.
+- `noindex, nofollow`, the concept banner and the footer disclaimer are intact.
+- All 5 product URLs and prices match the register and the live store.
+
+### New issues
+
+| id | severity | width(s) / location | evidence | recommended fix |
+|---|---|---|---|---|
+| K-17 | major | all / hero picker → "Style and color" field | The field does **not** follow the picker until "Request this combo" has been pressed once. Pick Blue (the legend shows "Color: Blue"), then go to the form through "Request a set" or by scrolling: the field still says "Whitewall with stripe, Red". The section copy promises "Your picks from the wheel above are filled in for you", so the request carries the wrong color unless the user notices. The baseline textarea had the same stale behaviour, and the baseline audit missed it. | Derive the field's default from picker state on every change until the user edits it manually, then stop syncing (see K-18). |
+| K-18 | minor | all / "Style and color" field | After "Request this combo" has been used once, the sync runs in both directions: when the user types "Purple and white two-tone" into the field and then taps a swatch, the text is replaced with "Whitewall with stripe, Yellow" without warning. The helper text says "You can change it". | Track a "user-edited" flag. Once the user edits the field, stop auto-filling and offer a small "Use my wheel pick" button instead. |
+| K-19 | major | 390–767 (sticky wheel) / Stripe style radios | WCAG 2.4.11 Focus Not Obscured (Minimum, AA) fails. Shift+Tab back from the price board into the style group: the focused "Whitewall with stripe" label lands at y=188–233, entirely behind the sticky wheel block (y=72–347). Arrow keys then change the style with the focused control invisible. | Give the picker controls `scroll-margin-top` equal to the header plus the sticky wheel height (about 360px) on mobile. Alternatively make the wheel sticky only from the color group down, or un-stick it while focus is inside the style group. Retest Tab and Shift+Tab at 390×844 and 390×667. |
+| K-20 | minor | all / request form | An invalid e-mail with an empty phone sends focus to **Phone**, and sets `aria-invalid="true"` on both Phone and E-mail through the shared contact error. The field at fault is E-mail. | When the e-mail format is the problem, focus E-mail and give it its own error id. Mark Phone invalid only when both are empty. |
+| K-21 | optional | all / header wordmark | The logo's stripe mark takes the selected color; with White it nearly disappears against the header (white on #F6F6F3). Decorative only. | Add a 1px chrome outline to the mark, or keep it oxblood when White is selected. |
+
+### Score (pass 1)
+
+| | count | deduction |
+|---|---|---|
+| Critical | 0 | 0 |
+| Major | 2 (K-17, K-19) | −14 |
+| Minor | 4 (K-07, K-10, K-18, K-20) | −8 |
+| Optional | K-06 (remaining), K-14 (remaining), K-15, K-21 | 0 |
+| Adjustment | | +3: every claimed fix was verified as real, the fact base was corrected and independently confirmed against the live store, and the hard brief rules are still met; held below +5 because the sticky wheel added a new AA failure |
+
+**Score: 81 / 100** (baseline 64). No critical issues. Two majors remain before client presentation:
+- **K-19:** focus is hidden behind the sticky mobile wheel.
+- **K-17:** the "Style and color" field shows a stale pick until "Request this combo" is pressed.

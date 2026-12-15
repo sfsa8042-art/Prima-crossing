@@ -93,12 +93,74 @@ await page.getByLabel('Tire size').selectOption('155/80R13')
 await page.getByLabel('Name').fill('Test Person')
 await page.getByRole('button', { name: 'Send request' }).click()
 check('invalid e-mail rejected (K-05)', await page.getByText('Check the e-mail address').isVisible())
+await page.waitForTimeout(150)
+check('invalid e-mail focuses E-mail only (K-20)', await page.evaluate(() => document.activeElement?.getAttribute('name') === 'email' && document.querySelector('input[name=phone]').getAttribute('aria-invalid') === 'false'))
 await page.getByLabel('E-mail').fill('')
 await page.getByLabel('Phone').fill('555 0100')
 await page.getByLabel('Tire size').selectOption('155/80R13')
 await page.getByRole('button', { name: 'Send request' }).click()
 check('success state says nothing was sent', await page.getByText('nothing was sent').isVisible())
 check('no network submission', posts.length === 0, posts.join(','))
+
+// 7b. Combo field follows the picker without the button (K-17) and respects typed text (K-18)
+await page.reload({ waitUntil: 'networkidle' })
+await page.getByRole('radio', { name: 'Purple' }).check({ force: true })
+check('combo follows picker without button (K-17)', (await page.locator('input[name=combo]').inputValue()) === 'Whitewall with stripe, Purple')
+await page.locator('input[name=combo]').fill('Purple and gold, two colors')
+await page.getByRole('radio', { name: 'Orange' }).check({ force: true })
+check('typed combo not overwritten by picker (K-18)', (await page.locator('input[name=combo]').inputValue()) === 'Purple and gold, two colors')
+await page.getByRole('button', { name: 'Use my current pick' }).click()
+check('"Use my current pick" restores picker value', (await page.locator('input[name=combo]').inputValue()) === 'Whitewall with stripe, Orange')
+
+// 7c. Mobile: keyboard focus in the picker is never hidden behind the sticky wheel (K-19, WCAG 2.4.11)
+{
+  const m = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await m.goto(URL, { waitUntil: 'networkidle' })
+  await m.locator('#faq').scrollIntoViewIfNeeded()
+  const hidden = []
+  for (const name of ['Whitewall with stripe', 'Solid color band', 'Mustard', 'Pink', 'White']) {
+    await m.getByRole('radio', { name, exact: true }).focus()
+    await m.waitForTimeout(1000) // html uses smooth scrolling; let the focus scroll settle
+    const r = await m.evaluate((n) => {
+      const input = [...document.querySelectorAll('input[type=radio]')].find((i) => i.closest('label').textContent.trim() === n)
+      const box = input.closest('label').getBoundingClientRect()
+      const sticky = document.querySelector('.sticky.lg\\:hidden').getBoundingClientRect()
+      return { top: box.top, bottom: box.bottom, stickyBottom: sticky.bottom, vh: innerHeight }
+    }, name)
+    if (r.top < r.stickyBottom - 1 || r.bottom > r.vh - 70) hidden.push(`${name} ${Math.round(r.top)}<${Math.round(r.stickyBottom)}`)
+  }
+  check('mobile picker focus not obscured (K-19)', hidden.length === 0, hidden.join(', '))
+  await m.close()
+}
+
+// 7d. Full keyboard sweep at 390px: no focused element entirely hidden by sticky/fixed UI (WCAG 2.4.11)
+{
+  const m = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+  await m.goto(URL, { waitUntil: 'networkidle' })
+  await m.addStyleTag({ content: 'html{scroll-behavior:auto!important}' })
+  const hidden = []
+  let count = 0
+  for (let i = 0; i < 80; i++) {
+    await m.keyboard.press('Tab')
+    const r = await m.evaluate(() => {
+      const a = document.activeElement
+      if (!a || a === document.body) return null
+      const t = a.matches('input[type=radio]') ? a.closest('label') : a
+      const b = t.getBoundingClientRect()
+      const covers = [...document.querySelectorAll('header, .sticky, .fixed')]
+        .filter((c) => !c.contains(a) && getComputedStyle(c).display !== 'none')
+        .map((c) => c.getBoundingClientRect())
+      const fullyCovered = covers.some((c) => b.top >= c.top - 1 && b.bottom <= c.bottom + 1 && c.height > 0)
+      const off = b.bottom <= 0 || b.top >= innerHeight
+      return { label: (a.getAttribute('aria-label') || a.textContent || a.name || a.tagName).trim().slice(0, 30), bad: fullyCovered || off }
+    })
+    if (!r) break
+    count++
+    if (r.bad) hidden.push(r.label)
+  }
+  check(`390px keyboard sweep (${count} stops): focus never fully hidden`, hidden.length === 0, hidden.join(', '))
+  await m.close()
+}
 
 // 8. Accessibility audit (fallback): form labels, accessible names, contrast of all visible text
 await page.reload({ waitUntil: 'networkidle' })
