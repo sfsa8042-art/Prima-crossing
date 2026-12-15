@@ -13,9 +13,9 @@ All phases done (2026-12-15). Next action: operator reviews pitch/ and decides w
 | 4 Strategy | done | strategy/WEBSITE_PLAN.md |
 | 5 Creative direction | done | DESIGN.md §1–6 |
 | 6 Prototype | done | prototype/index.html, prototype/screenshots/, DESIGN.md §8 |
-| 7 Implementation | done — build passes; final suite 51/51 | site/ |
+| 7 Implementation | done — build passes; final suite 54/54 | site/ |
 | 8 Audit | done — independent reviewer subagent, baseline 64/100 | audit/AUDIT.md, audit/screenshots/baseline/ |
-| 9 Refinement | done — 2 passes; 81 → 94/100; no critical/major left; K-22 fixed after pass 2 (test-verified) | audit/AUDIT.md, audit/screenshots/pass-1, pass-2 |
+| 9 Refinement | done — 3 passes; 64 → 81 → 89 → 96/100 (independent); no critical/major left | audit/AUDIT.md, audit/screenshots/pass-1, pass-2 |
 | 10 Pitch pack | done — nothing sent | pitch/ (summary, outreach drafts, client questions, asset request, 4 screenshots @2x) |
 
 ## Environment and tools
@@ -62,7 +62,7 @@ Checked 2026-12-15. Cloud container (Ubuntu 24.04), Node 22.23.5, npm 10.9.9, pn
 | 2026-12-15 | No business photos in build (mode B); original SVG wheel + labelled photo slots | B5, D |
 | 2026-12-15 | E-mail address not shown on page (personal address, not published by the business) → placeholder | B2 caution |
 | 2026-12-15 | Research correction: two sets wrongly recorded as sold out (hidden template text); products.json shows available | evidence (audit K-08 cross-check) |
-| 2026-12-15 | Stopped refinement after pass 2: stop condition met (no critical/major, 94/100) | evidence |
+| 2026-12-15 | Pass-2 "stop" retracted after reviewer found K-23 (major); pass 3 fixed it; stopped after pass 3 at 96/100 | evidence |
 | 2026-12-15 | axe-core not installed (Phase 0 marks test deps as needing operator approval); scripted fallback | B7, Phase 0 step 4 |
 
 ## Blockers and limitations

@@ -236,30 +236,86 @@ Regression checks:
 
 The other pass-2 claims (K-10, K-17, K-18, K-20) were verified independently. A first version of this section scored 94; it was corrected after the background keyboard sweep reported the 768 failure and I reproduced it manually.
 
+## Pass 3 re-audit (independent reviewer)
+
+### Method
+
+- Viewed `audit/screenshots/pass-3/home-768-shift-tab-request-{before,after}.png`.
+- **Full keyboard sweeps** in both directions (Tab, and Shift+Tab from the page end) at 390×844, 390×667, 768×1024, 1440×900 and 1920×1080. Every stop was checked; each run ends when focus returns to its first element, so there are no wrap artifacts this time. The focused target (the label for radios) was sampled at 5 points with `elementFromPoint`.
+- **Manual repeat of the exact K-23 reproduction** at 768×1024: Shift+Tab from the price board through the hero CTAs, waiting for smooth scrolling to settle.
+- **K-22** tested through the keyboard path: focus the "Style and color" field, Tab to "Use my current pick", press Enter.
+- **Regression checks:**
+  - the field-sync logic and the simulated form submit;
+  - the network log and the console;
+  - the contrast sweep;
+  - overflow and hero screenshots at all widths;
+  - scroll sequences at 390×844, 390×667 and 768×1024 to watch the sticky wheel while picking colors;
+  - facts, placeholders and robots.
+- All checks finished before this report; no background jobs are pending.
+
+### Status of open issues
+
+| id | claim | status | evidence |
+|---|---|---|---|
+| K-23 | sticky wheel and picker in their own container, ending before the CTA row | **fixed** | The K-23 reproduction at 768×1024 now gives "Request this combo" and "Shop sets" at top 88px with **5/5 visible** (previously 0/5 under `div.sticky`). The sticky container ends 32px above the CTA row: container bottom at y=1214 and "Shop sets" at y=1246 at 390; 1301 and 1333 at 768. Scroll sequences show the wheel releasing before the CTAs at 390×844, 390×667 and 768. Desktop (1440/1920) keeps the two-column hero with no sticky behaviour. |
+| K-19 | (residue) | **fixed** | All Tab and Shift+Tab sweeps: **0 fully hidden stops** at all 5 viewports (31–37 stops each). The only partial case is Tab onto the "Red" swatch at 1440×900, which lands at the viewport's bottom edge (2/5 visible) through normal scroll-into-view; it passes AA. |
+| K-22 | focus moves to the "Style and color" input | **fixed** | Keyboard path: focus is on the button (top 525 at 1440; 396 at 390), Enter moves focus to `input[name=combo]` (top 469 / 293, visible, outline drawn), and the value updates to "Whitewall with stripe, Green". An earlier probe that used programmatic `.focus()` without scrolling gave a misleading off-screen reading, which was not reproducible through the keyboard. |
+| K-07 | not changed (accepted) | **not fixed** | Still no section nav at 768. Remains minor. |
+| K-06 remainder, K-15, K-21 | optional | unchanged | Still optional. |
+
+Regression checks, all passing:
+- The field follows the picker (Blue gives "Whitewall with stripe, Blue"), and typed text is kept when the picker changes.
+- "Request this combo" re-links the field and focuses Name.
+- The simulated submit shows "Request ready", with zero external or non-GET requests and no console messages.
+- No horizontal overflow at any width.
+- Contrast is unchanged (minimum 6.92:1).
+- Prices, links, the observed/TBC lines, the 15 visible placeholder markers (FAQ opened), `noindex` and `robots.txt` are unchanged and still correct.
+- Hero hierarchy at 1440/1920 is unchanged.
+
+### New issues
+
+| id | severity | width(s) / location | evidence | recommended fix |
+|---|---|---|---|---|
+| K-24 | optional | 390×667 / sticky picker | While the wheel is pinned (about 270px) on a short phone, only one swatch row plus the CTAs fit between it and the bottom bar. Reaching the first row (Mustard–Orange) means scrolling back until the wheel is partly unpinned. Usable and keyboard-safe, but cramped. | Optionally shrink the pinned wheel to about 200px when `max-height: 700px`, so both rows fit under it. |
+
+### Score (pass 3)
+
+| | count | deduction |
+|---|---|---|
+| Critical | 0 | 0 |
+| Major | 0 | 0 |
+| Minor | 1 (K-07) | −2 |
+| Optional | K-06 remainder, K-15, K-21, K-24 | 0 |
+| Adjustment | | −2: the short-phone picker is cramped (K-24), and the 1440 partial-focus edge is AA-compliant but not polished; these are real-device polish risks the harness cannot fully rule out |
+
+**Score: 96 / 100** (pass 2 corrected: 89; pass 1: 81; baseline: 64). No critical or major issues remain. Every pass-3 claim (K-23, K-22) was verified independently, and no regressions were found.
+
 ## Final assessment (implementer, 2026-12-15)
 
-**Stop condition met after pass 2:** no critical or major issues remain, and the independent score is 94/100, above the 90 target. Two of the three permitted passes were used.
+**History of this section.** An earlier version, written after pass 2, claimed the stop condition was met at 94/100. That was wrong. The reviewer's late keyboard sweep found K-23 (a major WCAG 2.4.11 failure), and the pass-2 score was corrected to 89. A third pass was then run.
 
-**After pass 2:** K-22 (focus lost after "Use my current pick") was fixed. Focus now returns to the "Style and color" field. This fix is verified by the automated test `focus returns to combo field after "Use my current pick" (K-22)`, **not** by the independent reviewer. The score above does not credit it.
+**Stop condition: met after pass 3** (the last permitted pass). The independent score is **96/100**, there are **no critical or major issues**, and the 90 target is exceeded. The scores were: baseline 64, pass 1 81, pass 2 89 (corrected), pass 3 96.
 
 **Evidence:**
-- `npm run build` passes (typecheck and build).
-- `npm test` passes 51/51 at 390, 768, 1440 and 1920 px. It covers console errors, horizontal overflow, third-party requests, metadata, links, picker keyboard use, the simulated form, a scripted WCAG audit, a 390 px Tab sweep and reduced motion.
-- Before and after screenshots are in `audit/screenshots/pass-1/` and `pass-2/`.
+- `npm run build` passes.
+- `npm test` passes **54/54**. The suite now includes reverse-Tab sweeps at 390×844, 390×667 and 768×1024.
+- Negative controls: the reverse-Tab test fails on the pre-fix code at 768 (on "Request this combo" and "Shop sets"). The contrast checker flags a planted 1.44:1 probe.
+- Before and after screenshots are in `audit/screenshots/pass-1/`, `pass-2/` and `pass-3/`.
+- The reviewer independently verified K-22 and K-23.
 
-**Readiness:** ready to show as an **unofficial concept** (local preview, screenshots). It is **not ready for public release**, which needs client information, permissions and authorisation (B1, B8).
+**Readiness:** ready to show as an **unofficial concept** (local preview and screenshots). It is **not ready for public release**, which needs client information, permissions and authorisation (B1, B8).
 
 ### Remaining items, classified
 | Item | Class |
 |---|---|
-| 17 `[[PLACEHOLDER]]` markers: address, hours, e-mail, set contents, turnaround, care, sizes, own tires, shipping, process, Facebook page, photo slots | client information |
-| Proposed identity (wordmark, palette, type) and the 10 swatch hex approximations | operator design decision / client approval |
+| 15 `[[PLACEHOLDER]]` markers on the page: address, hours, e-mail, set contents, turnaround, care, sizes, own tires, shipping, process, Facebook page, 3 photo slots | client information |
+| Proposed identity (wordmark, palette, type) and the 10 swatch hex approximations | operator design decision, then client approval |
 | Product photos (13), shop and customer-car photos, before/after pairs, review quotes | authorised assets |
-| Request destination (the form is simulated); fit with the Shopify store (custom theme or linked landing page); domain and hosting | external integration (client authorisation) |
-| K-07: no section nav at 768 px | operator design decision (accepted: one-page scroll plus header CTAs) |
-| K-23: hero CTAs about 60% covered on 390×667 with Shift+Tab (passes AA) | optional |
-| K-15: preload the 900-weight display font; consider pre-rendering | technical work (optional) |
+| Request destination (the form is simulated); fit with the Shopify store; domain and hosting | external integration (client authorisation) |
+| K-07: no section nav at 768 px | operator design decision (accepted) |
+| K-24: cramped picker on short phones (390×667); shrink the pinned wheel to about 200 px | optional |
+| K-06 remainder, K-15 (font preload), K-21 | optional / technical work |
 | axe-core / Lighthouse run (needs operator approval to install) | technical work |
-| Re-check prices before any outreach (observed 15 Dec 2026) | client information |
+| Re-check prices (observed 15 Dec 2026) and the owner's name before any outreach | client information |
 
 Deployment: none. Local preview only (`site/README.md`).
