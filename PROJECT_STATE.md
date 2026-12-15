@@ -1,7 +1,7 @@
 # PROJECT_STATE — «Kustom Tires» (Scottsdale, AZ) — unofficial demo for a prospect
 
 ## Current phase and next action
-Phase 8 — Independent audit. Next action: baseline screenshots at 390/768/1440/1920 → independent reviewer subagent → audit/AUDIT.md.
+All phases done (2026-12-15). Next action: operator reviews pitch/ and decides whether to contact the business (drafts only; nothing sent). Before any outreach: re-check prices and the owner's name.
 
 ## Phase status
 | Phase | Status | Outputs |
@@ -13,10 +13,10 @@ Phase 8 — Independent audit. Next action: baseline screenshots at 390/768/1440
 | 4 Strategy | done | strategy/WEBSITE_PLAN.md |
 | 5 Creative direction | done | DESIGN.md §1–6 |
 | 6 Prototype | done | prototype/index.html, prototype/screenshots/, DESIGN.md §8 |
-| 7 Implementation | done — build passes, 41/41 tests | site/ |
-| 8 Audit | in progress | |
-| 9 Refinement | not started | |
-| 10 Pitch pack | not started | |
+| 7 Implementation | done — build passes; final suite 51/51 | site/ |
+| 8 Audit | done — independent reviewer subagent, baseline 64/100 | audit/AUDIT.md, audit/screenshots/baseline/ |
+| 9 Refinement | done — 2 passes; 81 → 94/100; no critical/major left; K-22 fixed after pass 2 (test-verified) | audit/AUDIT.md, audit/screenshots/pass-1, pass-2 |
+| 10 Pitch pack | done — nothing sent | pitch/ (summary, outreach drafts, client questions, asset request, 4 screenshots @2x) |
 
 ## Environment and tools
 Checked 2026-12-15. Cloud container (Ubuntu 24.04), Node 22.23.5, npm 10.9.9, pnpm 10.28.0. Network: limited allowlist (Default environment).
@@ -30,7 +30,7 @@ Checked 2026-12-15. Cloud container (Ubuntu 24.04), Node 22.23.5, npm 10.9.9, pn
 | Image inspection | Available | — | — | product photo contact sheet reviewed; all screenshots reviewed |
 | Astryx | Unavailable in practice | skill listed but `astryx` CLI not on PATH | hand-built token set (Tailwind @theme + CSS vars, DESIGN.md §3) | — |
 | 21st.dev | Available | site library is SaaS-dominated, no relevant automotive references | project-written components (no third-party components → no licence obligations) | `find` "product color configurator hero" → principle "product demo in the hero" (RESEARCH §3.1) |
-| Impeccable | Available (skill + reviewer agents) | — | — | Phase 8 reviewer (pending) |
+| Impeccable | Available with limitations | design hook ran on edits (flagged Instrument Sans; recorded as intentional in .impeccable/config.json); reviewer agents not used | independent audit by a general-purpose reviewer subagent with the Phase 8 written method | audit/AUDIT.md |
 | Frontend Design | Available | — | — | skill loaded in Phase 5; calibration check recorded in DESIGN.md §2 |
 | UI/UX Pro Max | Available, not used | supporting only | Phase 3 analysis | — |
 | Emil Design Engineering | Available, not used | — | motion system in DESIGN.md §3 (one load moment, reduced-motion) | — |
@@ -61,6 +61,8 @@ Checked 2026-12-15. Cloud container (Ubuntu 24.04), Node 22.23.5, npm 10.9.9, pn
 | 2026-12-15 | Single page; direction A "Show placard" | DESIGN.md §2 scores |
 | 2026-12-15 | No business photos in build (mode B); original SVG wheel + labelled photo slots | B5, D |
 | 2026-12-15 | E-mail address not shown on page (personal address, not published by the business) → placeholder | B2 caution |
+| 2026-12-15 | Research correction: two sets wrongly recorded as sold out (hidden template text); products.json shows available | evidence (audit K-08 cross-check) |
+| 2026-12-15 | Stopped refinement after pass 2: stop condition met (no critical/major, 94/100) | evidence |
 | 2026-12-15 | axe-core not installed (Phase 0 marks test deps as needing operator approval); scripted fallback | B7, Phase 0 step 4 |
 
 ## Blockers and limitations
@@ -86,4 +88,4 @@ Checked 2026-12-15. Cloud container (Ubuntu 24.04), Node 22.23.5, npm 10.9.9, pn
 13. Permission to quote customer reviews (Facebook / Yelp), and any matched before/after photos.
 
 ## Remaining work
-Phases 8–10. Future (needs client): real photos, reviews, before/after, live request destination, real domain/hosting.
+None within scope. Future (needs client): real photos, reviews, before/after, live request destination, real domain/hosting.

@@ -110,6 +110,8 @@ await page.locator('input[name=combo]').fill('Purple and gold, two colors')
 await page.getByRole('radio', { name: 'Orange' }).check({ force: true })
 check('typed combo not overwritten by picker (K-18)', (await page.locator('input[name=combo]').inputValue()) === 'Purple and gold, two colors')
 await page.getByRole('button', { name: 'Use my current pick' }).click()
+await page.waitForTimeout(100)
+check('focus returns to combo field after "Use my current pick" (K-22)', await page.evaluate(() => document.activeElement?.getAttribute('name') === 'combo'))
 check('"Use my current pick" restores picker value', (await page.locator('input[name=combo]').inputValue()) === 'Whitewall with stripe, Orange')
 
 // 7c. Mobile: keyboard focus in the picker is never hidden behind the sticky wheel (K-19, WCAG 2.4.11)

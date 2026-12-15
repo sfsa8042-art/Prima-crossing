@@ -178,3 +178,84 @@ Checks unchanged or still passing:
 **Score: 81 / 100** (baseline 64). No critical issues. Two majors remain before client presentation:
 - **K-19:** focus is hidden behind the sticky mobile wheel.
 - **K-17:** the "Style and color" field shows a stale pick until "Request this combo" is pressed.
+
+## Pass 2 re-audit (independent reviewer)
+
+### Method
+
+- Viewed `audit/screenshots/pass-2/home-*-after.png`.
+- Re-tested the live page with Playwright:
+  - **"Style and color" field state machine:** follows the picker, user edit, "Use my current pick", re-link through "Request this combo", cleared field; Notes preservation checked throughout.
+  - **E-mail validation:** invalid e-mail with and without a phone number, no contact at all, then a valid submit.
+  - **Full keyboard sweeps (Tab and Shift+Tab)** at 390×844, 390×667, 768×1024 and 1440×900. Each focused target (the label for radios) was sampled at 5 points with `elementFromPoint` to detect full obscuring.
+  - **Arrow keys** in both radio groups at 390×667.
+  - **Page-wide checks:** contrast sweep, overflow at all four widths, console output and the network log.
+- Two "fully hidden" hits in the automated sweep were harness artifacts: focus wrapping past the document end without scrolling, and my own programmatic `.focus()` on the start element. Manual step-through confirmed the focused elements are scrolled into view.
+
+### Status of open issues
+
+| id | claim | status | evidence |
+|---|---|---|---|
+| K-17 | field follows the picker on every change until the user types | **fixed** | Default state: Blue gives "Whitewall with stripe, Blue". Solid gives "Solid color band, Blue". Enlarged gives "Enlarged whitewall". Back to stripe gives "Whitewall with stripe, Blue". No button press needed. |
+| K-18 | never overwritten after the user types; "Use my current pick"; "Request this combo" re-links | **fixed** (new minor K-22) | After typing "Purple and white two-tone" and picking Yellow, the field keeps the typed text. A hint reads "Your wheel pick is now: Whitewall with stripe, Blue. Use my current pick" (button 139×44). The button applies the pick and re-links; later picks follow again. "Request this combo" re-links and keeps Notes ("4 tires please" preserved). A cleared field stays empty and offers the button. |
+| K-19 | scroll-margin 400px below 1024; scroll-padding-bottom 96px below 768 | **fixed** | Shift+Tab from the price board into the picker: every stop is 5/5 visible at 390×844, 390×667 and 768×1024 (style label at top 476px, below the sticky wheel). Forward Tab at 390: every stop is visible, and bottom-bar coverage is avoided (e.g. "Open the online store" at top 603 of 844). Arrow keys through all 10 colors at 390×667 stay 3/3 visible. At 390×667 the hero "Shop sets / Request this combo" are 2/5 visible on reverse Tab: partly covered, which passes 2.4.11 (AA) and fails only 2.4.12 (AAA). Noted as optional K-23. |
+| K-20 | invalid e-mail marks and focuses only E-mail | **fixed** | With an invalid e-mail and an empty phone, focus goes to `email`; only E-mail has `aria-invalid=true`, pointing to its own `-email-err`. With no contact at all, both are marked and focus goes to Phone, which is correct. With a valid phone and an invalid e-mail, focus goes to E-mail. |
+| K-10 | copy mentions the two-color combo | **fixed** | "There are three styles to pick from on the wheel; the 175/70R14 set also comes as a two-color combo." This matches register row 5 / S2. |
+| K-07 | not changed, by decision | **not fixed (accepted)** | Still no section nav at 768. Header Call and Request are present, and the page is a single scroll. Remains minor. |
+| K-14 | og:image and canonical not added, by decision | **accepted, no longer an issue** | The rationale holds: there is no verified production URL for a concept, and `robots.txt` (Disallow: /) plus `noindex,nofollow` are in place. Withdrawn. |
+| K-06 (remainder), K-15, K-21 | optional | unchanged | Still optional. |
+
+Regression checks:
+- No console errors.
+- Zero external or non-GET requests on any path, including a successful simulated submit.
+- No horizontal overflow at 390, 768, 1440 or 1920.
+- Contrast is unchanged; no text pair is below 6.92:1, and the new hint text on oxblood passes.
+- Facts unchanged and still matching the register and the live products.json: 5 prices, 5 URLs, the Mustard note, the observed/TBC lines and the placeholders.
+- No images; the concept banner, footer disclaimer and `noindex` are intact.
+
+### New issues
+
+| id | severity | width(s) / location | evidence | recommended fix |
+|---|---|---|---|---|
+| K-22 | minor | all / "Use my current pick" | Activating the button with Enter applies the pick, but the button then unmounts and focus falls to `<body>` (verified at 390 and 1440). A keyboard or screen-reader user loses their place at the top of the document, and nothing is announced. | After applying, move focus to the "Style and color" input (or keep the button mounted but disabled), and announce "Style and color updated" through a polite live region. |
+| K-23 | optional | 390×667 (short phones) / hero CTAs on reverse Tab | "Shop sets" and "Request this combo" are about 60% covered by the sticky wheel or bottom bar when reached with Shift+Tab. This passes AA 2.4.11. | Optionally add the same 400px scroll-margin-top to the two hero CTAs. |
+
+### Score (pass 2)
+
+| | count | deduction |
+|---|---|---|
+| Critical | 0 | 0 |
+| Major | 0 | 0 |
+| Minor | 2 (K-07, K-22) | −4 |
+| Optional | K-06 remainder, K-15, K-21, K-23 | 0 |
+| Adjustment | | −2: K-07 is a real tablet navigation gap that was accepted rather than solved, and short-phone focus handling (K-23) is only marginally clear of the AA threshold. Both carry polish risk on real devices beyond this harness |
+
+**Score: 94 / 100** (pass 1: 81; baseline: 64). There are no remaining critical or major issues. Every pass-2 claim was verified independently, and no regressions were found apart from the minor focus loss in K-22.
+
+## Final assessment (implementer, 2026-12-15)
+
+**Stop condition met after pass 2:** no critical or major issues remain, and the independent score is 94/100, above the 90 target. Two of the three permitted passes were used.
+
+**After pass 2:** K-22 (focus lost after "Use my current pick") was fixed. Focus now returns to the "Style and color" field. This fix is verified by the automated test `focus returns to combo field after "Use my current pick" (K-22)`, **not** by the independent reviewer. The score above does not credit it.
+
+**Evidence:**
+- `npm run build` passes (typecheck and build).
+- `npm test` passes 51/51 at 390, 768, 1440 and 1920 px. It covers console errors, horizontal overflow, third-party requests, metadata, links, picker keyboard use, the simulated form, a scripted WCAG audit, a 390 px Tab sweep and reduced motion.
+- Before and after screenshots are in `audit/screenshots/pass-1/` and `pass-2/`.
+
+**Readiness:** ready to show as an **unofficial concept** (local preview, screenshots). It is **not ready for public release**, which needs client information, permissions and authorisation (B1, B8).
+
+### Remaining items, classified
+| Item | Class |
+|---|---|
+| 17 `[[PLACEHOLDER]]` markers: address, hours, e-mail, set contents, turnaround, care, sizes, own tires, shipping, process, Facebook page, photo slots | client information |
+| Proposed identity (wordmark, palette, type) and the 10 swatch hex approximations | operator design decision / client approval |
+| Product photos (13), shop and customer-car photos, before/after pairs, review quotes | authorised assets |
+| Request destination (the form is simulated); fit with the Shopify store (custom theme or linked landing page); domain and hosting | external integration (client authorisation) |
+| K-07: no section nav at 768 px | operator design decision (accepted: one-page scroll plus header CTAs) |
+| K-23: hero CTAs about 60% covered on 390×667 with Shift+Tab (passes AA) | optional |
+| K-15: preload the 900-weight display font; consider pre-rendering | technical work (optional) |
+| axe-core / Lighthouse run (needs operator approval to install) | technical work |
+| Re-check prices before any outreach (observed 15 Dec 2026) | client information |
+
+Deployment: none. Local preview only (`site/README.md`).

@@ -297,6 +297,7 @@ function RequestForm({ pick, combo, edited, onEdit, onUsePick }: ComboProps) {
   const [errors, setErrors] = useState<Errors>({})
   const [sent, setSent] = useState(false)
   const statusRef = useRef<HTMLDivElement>(null)
+  const comboInputRef = useRef<HTMLInputElement>(null)
 
 
   function submit(e: FormEvent<HTMLFormElement>) {
@@ -367,12 +368,12 @@ function RequestForm({ pick, combo, edited, onEdit, onUsePick }: ComboProps) {
       </select>
       {err('size')}
       <label className="mt-4 block font-semibold" htmlFor={`${id}-combo`}>Style and color</label>
-      <input id={`${id}-combo`} name="combo" value={combo} onChange={(e) => onEdit(e.target.value)} className={field} aria-describedby={`${id}-combo-hint`} />
+      <input id={`${id}-combo`} ref={comboInputRef} name="combo" value={combo} onChange={(e) => onEdit(e.target.value)} className={field} aria-describedby={`${id}-combo-hint`} />
       <div id={`${id}-combo-hint`} className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-wall/85">
         {edited && combo !== pick ? (
           <>
             <span>Your wheel pick is now: {pick}.</span>
-            <button type="button" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" onClick={onUsePick}>
+            <button type="button" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" onClick={() => { onUsePick(); requestAnimationFrame(() => comboInputRef.current?.focus()) }}>
               Use my current pick
             </button>
           </>
