@@ -35,19 +35,19 @@ export const STYLES = [
 ] as const
 export type StyleId = (typeof STYLES)[number]['id']
 
-// Price register, observed 2026-12-15 (S2). Copied exactly as published.
+// Price register, observed 2026-12-15 (S2). Copied exactly as published. Availability notes from the store grid/variants (S1, S2).
 export const PRICE_OBSERVED = '15 Dec 2026'
 export const SETS = [
   { size: '155/80R13', tire: 'Travelstar', style: '5/8" whitewall with 1/4" colored stripe, 10 colors', price: 550, styleId: 'stripe',
-    url: 'https://www.kustomtires.com/products/4-13-travelstar-155-80-13-1558013-custom-whitewalls-with-mustard-and-mayo' },
+    url: 'https://www.kustomtires.com/products/4-13-travelstar-155-80-13-1558013-custom-whitewalls-with-mustard-and-mayo', note: 'Mustard was listed as unavailable when observed.' },
   { size: '155/80R13', tire: 'Vemon Power', style: 'Colored stripes, 10 colors', price: 580, styleId: 'stripe',
-    url: 'https://www.kustomtires.com/products/155-80-13-vemon-power-with-colored-stripes' },
+    url: 'https://www.kustomtires.com/products/155-80-13-vemon-power-with-colored-stripes', note: '' },
   { size: '155/80R13', tire: 'Vemon Power', style: 'Solid color around the whitewall, 10 colors', price: 580, styleId: 'solid',
-    url: 'https://www.kustomtires.com/products/vemon-power-155-80-13-solid-color' },
+    url: 'https://www.kustomtires.com/products/vemon-power-155-80-13-solid-color', note: '' },
   { size: '155/80R13', tire: 'Travelstar', style: 'Enlarged 1-1/8" whitewall', price: 550, styleId: 'enlarged',
-    url: 'https://www.kustomtires.com/products/155-80-13-travelstar-enlarged-whitewall' },
+    url: 'https://www.kustomtires.com/products/155-80-13-travelstar-enlarged-whitewall', note: '' },
   { size: '175/70R14', tire: 'Travelstar', style: 'Two-color combo', price: 625, styleId: 'stripe',
-    url: 'https://www.kustomtires.com/products/travelstar-175-70-14-2-two-color-combo' },
+    url: 'https://www.kustomtires.com/products/travelstar-175-70-14-2-two-color-combo', note: '' },
 ] as const
 
 export const FAQ: { q: string; a: string }[] = [

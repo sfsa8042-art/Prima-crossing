@@ -112,7 +112,8 @@ details > summary::-webkit-details-marker { display: none; }
 details[open] .faq-sign { transform: rotate(45deg); }
 .faq-sign { transition: transform 200ms var(--ease-out-soft); }
 
-input, select, textarea { font: inherit; }
+input, select, textarea { font: inherit; scroll-margin-top: 112px; }
+[id] { scroll-margin-top: 88px; }
 
 }
 

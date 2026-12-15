@@ -59,6 +59,8 @@ function WheelArt({ style, color, colorName }: { style: StyleId; color: string; 
           </>
         )}
         {style === 'enlarged' && <Ring r1={133} r2={167} color="#F6F6F3" />}
+        {/* clean-cut seams keep a white stripe readable against the whitewall (audit K-01) */}
+        {style !== 'enlarged' && <circle cx={C} cy={C} r={style === 'stripe' ? 152 : 150} fill="none" stroke="#17171A" strokeOpacity={0.35} strokeWidth={0.8} />}
         {/* rim lip + barrel */}
         <Ring r1={110} r2={124} color={chrome} />
         <circle cx={C} cy={C} r={110} fill="#24252a" />

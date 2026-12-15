@@ -45,12 +45,13 @@ Kustom Tires is a **custom-sidewall specialist for lowrider and classic tires**,
 
 | service | amount | currency | conditions | type | source URL | observed on |
 |---|---|---|---|---|---|---|
-| 155/80-13 Travelstar Enlarged Whitewall (1-1/8") | 550.00 | USD | "a set"; tax included; status "Sold out" on home grid | fixed | https://www.kustomtires.com/products/155-80-13-travelstar-enlarged-whitewall | 2026-12-15 |
+| 155/80-13 Travelstar Enlarged Whitewall (1-1/8") | 550.00 | USD | "a set"; tax included; variant available (products.json) | fixed | https://www.kustomtires.com/products/155-80-13-travelstar-enlarged-whitewall | 2026-12-15 |
 | Travelstar 155/80/13 Custom Whitewalls with colored stripe (10 colors) | 550.00 | USD | "A set"; Mustard variant unavailable | fixed | https://www.kustomtires.com/products/4-13-travelstar-155-80-13-1558013-custom-whitewalls-with-mustard-and-mayo | 2026-12-15 |
 | 155-80-13 Vemon Power With Colored Stripes (10 colors) | 580.00 | USD | "A set"; tax included | fixed | https://www.kustomtires.com/products/155-80-13-vemon-power-with-colored-stripes | 2026-12-15 |
 | Vemon Power 155-80-13 Solid Color (10 colors) | 580.00 | USD | "A Set" | fixed | https://www.kustomtires.com/products/vemon-power-155-80-13-solid-color | 2026-12-15 |
-| Travelstar 175-70-14 Two Color Combo | 625.00 | USD | status "Sold out" on home grid | fixed | https://www.kustomtires.com/products/travelstar-175-70-14-2-two-color-combo | 2026-12-15 |
+| Travelstar 175-70-14 Two Color Combo | 625.00 | USD | variant available (products.json) | fixed | https://www.kustomtires.com/products/travelstar-175-70-14-2-two-color-combo | 2026-12-15 |
 
+Correction (Phase 9): an earlier draft listed two sets as "Sold out"; that text was a hidden button template in the raw HTML. products.json and the rendered store show them available. Only the Mustard variant of the Travelstar custom whitewalls was unavailable.
 "Set" quantity is not stated (presumably 4) → client question. Stripe-on-customer's-own-tires pricing: not published.
 
 ### 1.4 Booking and contact

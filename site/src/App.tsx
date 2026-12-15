@@ -52,8 +52,7 @@ function Header() {
             Call {BUSINESS.phoneDisplay}
           </a>
           <a className="btn btn-dark" href="#request">
-            <span className="sm:hidden">Request</span>
-            <span className="hidden sm:inline">Request a custom set</span>
+            Request a set
           </a>
         </div>
       </div>
@@ -137,16 +136,19 @@ function Hero(props: PickerProps & { onRequest: () => void }) {
             Rolling on 13s.
           </h1>
           <p className="mt-5 max-w-[36ch] text-[19px] text-steel md:text-[20px]">
-            Custom whitewalls and colored stripes, hand-finished in Arizona for 13" and 14" lowrider tires.{' '}
+            Custom whitewalls and colored stripes for 13" and 14" lowrider tires, from Kustom Tires in Scottsdale, Arizona.{' '}
             <strong className="font-semibold text-rubber">Sets from $550.</strong>
           </p>
-          <div className="mt-8 lg:hidden">
-            <figure className="mx-auto max-w-[320px]">
+          <p className="mt-2 text-xs text-steel">
+            Set prices as published on kustomtires.com, observed {PRICE_OBSERVED}, to be confirmed.
+          </p>
+          <div className="sticky top-[72px] z-10 -mx-5 mt-6 bg-wall px-5 py-2 lg:hidden">
+            <figure className="mx-auto max-w-[220px] sm:max-w-[280px]">
               <Wheel style={style} color={hexOf(color)} colorName={color} />
-              <figcaption className="mt-2 text-center text-xs text-steel">Illustration. Preview colors are approximate.</figcaption>
+              <figcaption className="mt-1 text-center text-xs text-steel">Illustration. Preview colors are approximate.</figcaption>
             </figure>
           </div>
-          <div className="mt-8">
+          <div className="mt-6 lg:mt-8">
             <Picker {...props} />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -187,12 +189,15 @@ function Sets() {
               <tr key={s.url} className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-line py-5 md:table-row md:py-0">
                 <td className="font-display text-[28px] font-[800] leading-none md:py-6 md:pr-4 md:text-[30px]">{s.size}</td>
                 <td className="col-start-1 row-start-2 mt-2 text-mist md:mt-0 md:py-6 md:pr-4 md:text-wall">{s.tire}</td>
-                <td className="col-span-2 mt-1 md:py-6 md:pr-4">{s.style}</td>
+                <td className="col-span-2 mt-1 md:py-6 md:pr-4">
+                  {s.style}
+                  {s.note && <span className="mt-1 block text-sm text-mist">{s.note}</span>}
+                </td>
                 <td className="col-start-2 row-start-1 font-display text-[32px] font-[900] leading-none md:py-6 md:pr-4 md:text-[34px]">
                   ${s.price}
                 </td>
                 <td className="col-span-2 mt-3 md:mt-0 md:py-6 md:text-right">
-                  <a className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white" href={s.url} target="_blank" rel="noopener">
+                  <a className="inline-flex min-h-11 items-center whitespace-nowrap underline underline-offset-4 hover:text-white" href={s.url} target="_blank" rel="noopener">
                     View this set<span className="sr-only">: {s.size} {s.tire}, {s.style} (opens the Kustom Tires store in a new tab)</span>
                   </a>
                 </td>
@@ -221,11 +226,11 @@ function SidewallStrip({ style, color }: { style: StyleId; color: string }) {
         ? [{ w: 10, c: '#F6F6F3', l: 'whitewall' }, { w: 8, c: color, l: 'color band' }]
         : [{ w: 18, c: '#F6F6F3', l: '1-1/8" white' }]
   return (
-    <div aria-hidden className="flex h-16 overflow-hidden rounded-[2px] bg-rubber">
+    <div aria-hidden className="flex h-20 overflow-hidden rounded-[2px] bg-rubber py-3">
       <div className="w-[10%] bg-[linear-gradient(90deg,#e6e8eb,#8a8f98)]" />
       <div className="w-[6%]" />
       {parts.map((p, i) => (
-        <div key={i} className="stripe-fill" style={{ width: `${p.w * 2.6}%`, background: p.c }} />
+        <div key={i} className="stripe-fill shadow-[inset_1px_0_0_rgba(23,23,26,.35)]" style={{ width: `${p.w * 2.6}%`, background: p.c }} />
       ))}
     </div>
   )
@@ -237,8 +242,8 @@ function Made({ color }: { color: ColorName }) {
       <div className="container-k">
         <h2 id="made-title" className="display text-[clamp(44px,6vw,68px)]">How it's made</h2>
         <p className="mt-4 max-w-[62ch] text-[19px] text-steel">
-          Every stripe is cut clean and laid down in a high-quality liquid rubber coating, right on the tire's sidewall.
-          Three styles, measured off the rim edge:
+          The colored stripes are a clean-cut, high-quality liquid rubber coating on the tire's sidewall. There are three
+          styles to choose from.
         </p>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {STYLES.map((s) => (
@@ -250,8 +255,9 @@ function Made({ color }: { color: ColorName }) {
           ))}
         </div>
         <p className="mt-8 text-sm text-steel">
-          Strips show the sidewall flat, from the chrome rim edge outward, in your selected color.{' '}
-          <T>[[PLACEHOLDER: short description of the hand-finishing steps and turnaround time]]</T>
+          Each strip shows the sidewall laid flat, rim edge on the left, in your selected color. Stripe and whitewall widths
+          are as published; the solid band is drawn approximately.{' '}
+          <T>[[PLACEHOLDER: short description of how the stripes are applied, and turnaround time]]</T>
         </p>
       </div>
     </section>
@@ -267,10 +273,10 @@ function Photos() {
         <p className="mt-4 max-w-[60ch] text-steel">
           Kustom Tires already has strong photos of its work. They will appear here once the business gives permission.
         </p>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-3">
+        <ul className="mt-10 grid gap-3 sm:grid-cols-3 sm:gap-5">
           {slots.map((s) => (
-            <li key={s} className="flex aspect-[4/5] flex-col items-center justify-center gap-4 rounded-[2px] border-2 border-dashed border-chrome p-6 text-center">
-              <span aria-hidden className="block h-24 w-24 rounded-full border-[14px] border-rubber shadow-[inset_0_0_0_10px_var(--color-wall),inset_0_0_0_14px_var(--stripe)]" />
+            <li key={s} className="flex items-center gap-4 rounded-[2px] border-2 border-dashed border-chrome p-4 sm:aspect-[4/5] sm:flex-col sm:justify-center sm:p-6 sm:text-center">
+              <span aria-hidden className="block h-14 w-14 shrink-0 rounded-full sm:h-24 sm:w-24 border-[9px] border-rubber shadow-[inset_0_0_0_6px_var(--color-wall),inset_0_0_0_9px_var(--stripe)] sm:border-[14px] sm:shadow-[inset_0_0_0_10px_var(--color-wall),inset_0_0_0_14px_var(--stripe)]" />
               <span className="text-sm text-steel">
                 <T>{`[[PLACEHOLDER: photo — ${s.toLowerCase()}]]`}</T>
               </span>
@@ -288,12 +294,13 @@ function RequestForm({ preset, presetKey }: { preset: string; presetKey: number 
   const id = useId()
   const [errors, setErrors] = useState<Errors>({})
   const [sent, setSent] = useState(false)
-  const notesRef = useRef<HTMLTextAreaElement>(null)
+  const comboRef = useRef<HTMLInputElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (presetKey > 0 && notesRef.current) {
-      notesRef.current.value = preset
+    // Only the combo field follows the picker; the user's own notes are never overwritten (audit K-03)
+    if (presetKey > 0 && comboRef.current) {
+      comboRef.current.value = preset
       setSent(false)
     }
   }, [preset, presetKey])
@@ -303,7 +310,9 @@ function RequestForm({ preset, presetKey }: { preset: string; presetKey: number 
     const f = new FormData(e.currentTarget)
     const next: Errors = {}
     if (!String(f.get('name')).trim()) next.name = 'Enter your name.'
-    if (!String(f.get('phone')).trim() && !String(f.get('email')).trim()) next.contact = 'Enter a phone number or an e-mail address so Kustom Tires can reply.'
+    const email = String(f.get('email')).trim()
+    if (!String(f.get('phone')).trim() && !email) next.contact = 'Enter a phone number or an e-mail address so Kustom Tires can reply.'
+    else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.contact = 'Check the e-mail address. It should look like name@example.com.'
     if (!f.get('size')) next.size = 'Choose a tire size, or pick "Other size" and add it in the notes.'
     setErrors(next)
     if (Object.keys(next).length === 0) {
@@ -362,8 +371,11 @@ function RequestForm({ preset, presetKey }: { preset: string; presetKey: number 
         <option>Other size</option>
       </select>
       {err('size')}
-      <label className="mt-4 block font-semibold" htmlFor={`${id}-notes`}>Style, colors and notes</label>
-      <textarea id={`${id}-notes`} ref={notesRef} name="notes" rows={4} defaultValue={preset} className={field} />
+      <label className="mt-4 block font-semibold" htmlFor={`${id}-combo`}>Style and color</label>
+      <input id={`${id}-combo`} ref={comboRef} name="combo" defaultValue={preset} className={field} aria-describedby={`${id}-combo-hint`} />
+      <p id={`${id}-combo-hint`} className="mt-2 text-sm text-wall/85">Filled in from the wheel above. You can change it.</p>
+      <label className="mt-4 block font-semibold" htmlFor={`${id}-notes`}>Notes</label>
+      <textarea id={`${id}-notes`} name="notes" rows={3} className={field} placeholder="Two colors, other sizes, questions" />
       <button type="submit" className="btn btn-light mt-6 w-full sm:w-auto">Send request</button>
     </form>
   )
@@ -429,7 +441,7 @@ function Contact() {
       <div className="container-k grid gap-10 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <h2 id="contact-title" className="display text-[clamp(44px,6vw,68px)]">Find Kustom Tires</h2>
-          <p className="mt-4 max-w-[36ch] text-mist">Based in {BUSINESS.city}, working with lowrider owners across the Valley.</p>
+          <p className="mt-4 max-w-[36ch] text-mist">Based in {BUSINESS.city}. Low and slow, all over the Valley.</p>
           <a className="btn btn-light mt-8" href={BUSINESS.phoneHref}>Call {BUSINESS.phoneDisplay}</a>
         </div>
         <dl className="border-t border-line">
@@ -441,7 +453,8 @@ function Contact() {
           {row('Online', <>
             <a className="underline underline-offset-4" href={BUSINESS.shopUrl} target="_blank" rel="noopener">kustomtires.com store</a>
             {' and '}
-            <a className="underline underline-offset-4" href={BUSINESS.facebookUrl} target="_blank" rel="noopener">Facebook</a>
+            <a className="underline underline-offset-4" href={BUSINESS.facebookUrl} target="_blank" rel="noopener">Facebook</a>{' '}
+            <T>[[PLACEHOLDER: confirm the official Facebook page]]</T>
           </>)}
         </dl>
       </div>
