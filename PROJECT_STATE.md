@@ -89,3 +89,9 @@ Checked 2026-12-15. Cloud container (Ubuntu 24.04), Node 22.23.5, npm 10.9.9, pn
 
 ## Remaining work
 None within scope. Future (needs client): real photos, reviews, before/after, live request destination, real domain/hosting.
+
+## Pass 4 (operator-requested redesign, 15 Dec 2026)
+- Request: "check all design again, eliminate weak points make design really cinematic and realistic".
+- Done: dusk "golden hour" hero stage with an upgraded wheel illustration (reflection, glow, grain, vignette, roll on each pick), glossy swatches, a light price placard, a dark "Up close" section with macro close-ups and film-strip photo slots, a candy-paint request form, and a dark glass header.
+- Tests: 54/54. Screenshots: audit/screenshots/pass-4/; pitch screenshots regenerated. Details: audit/AUDIT.md "Pass 4", DESIGN.md §9.
+- Not done: the independent reviewer has not re-scored pass 4. Policy constraints are unchanged (no deployment, nothing sent, no business photos).

@@ -319,3 +319,26 @@ Regression checks, all passing:
 | Re-check prices (observed 15 Dec 2026) and the owner's name before any outreach | client information |
 
 Deployment: none. Local preview only (`site/README.md`).
+
+---
+
+## Pass 4 (operator-requested, beyond the kit's 3-pass cap): cinematic and realistic redesign
+
+**Request:** "check all design again, eliminate weak points make design really cinematic and realistic". Implementer self-review only; this pass has **not** been re-scored by the independent reviewer.
+
+Weak points found in the pass-3 build, and the fix for each:
+
+| # | Weak point | Fix |
+|---|---|---|
+| W1 | Hero wheel was flat clip art on a flat light field | New wheel illustration (G01 v2): 108 laced spokes in three layers with nipples, a chrome rim lit by sky, ground and sunset, a barrel, a dish, a flange, a two-ear knock-off, molded sidewall lettering, tread blocks and fixed lighting overlays. The wheel sits on a dusk "golden hour" stage with a back glow, an anamorphic flare, a contact shadow and a wet-asphalt reflection (desktop). The stage also has film grain and a vignette. |
+| W2 | Swatches and controls looked like form widgets | Glossy paint-drop swatches; light-on-dark chips inside a glass panel |
+| W3 | Flat "How it's made" strips | Replaced with macro close-ups of the same illustration (cropped viewBox). Radii are unchanged, so the published widths still hold. |
+| W4 | Three empty dashed boxes | Film-strip frames (numbered in the stripe color); the placeholders are unchanged |
+| W5 | Two light sections in a row; only one motion moment | New rhythm: dark hero, light price placard, dark "Up close", candy-paint request, light FAQ, dark contact. Each pick now rolls the wheel one full turn while the light stays fixed. On desktop the wheel stays beside the picker. |
+| W6 | Flat oxblood request block | Candy-paint gradient with clear-coat highlight and metal flake; the form sits in a glass panel |
+
+Kept unchanged: concept banner, noindex, simulated form, verified facts, labelled illustration, no business photos (mode B), and the K-23 sticky structure. Reduced motion turns off the roll-in and the roll (the transitions are removed).
+
+**Verification:** `npm run build` OK; `npm test` **54/54** (the contrast audit needed the placard to declare a solid `background-color` under its gradient). Screenshots: `audit/screenshots/pass-4/` (390, 768, 1440, 1920 top and full; mid-roll; Up close). Pitch screenshots regenerated.
+
+**Open:** independent re-score of pass 4; the mobile sticky wheel panel has a visible edge against the gradient sky (cosmetic).

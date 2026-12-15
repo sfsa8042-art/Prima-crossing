@@ -84,3 +84,11 @@ Picker = native radio inputs, visible labels with color names; color never the o
 | Contrast | text pairs per §3 pass; placeholder chips on oxblood readable | verify with axe in Phase 7 |
 | Imagery | no business photos used (mode B) | — |
 No critical issue remains after the listed fixes are applied in production.
+
+## 9. Pass 4: cinematic direction, "Golden hour on the boulevard" (operator request)
+
+- **Stages:** `.stage` (hero dusk sky: indigo #0b0c18 → #3a1526 → sunset #5a1f1c, warm glow at the wheel), `.night` (Up close and Contact), `.candy` (request: oxblood clear-coat and flake), `.placard` (light price board). All dark stages carry an original SVG-noise grain (overlay, 9%) and a vignette under the content. They use `overflow: clip` so the sticky elements still work.
+- **Wheel G01 v2:** original SVG. Chrome gradient mixes sky, ground and sunset (#ffd8a3 / #c58a5a). The lighting overlays do not rotate, so a 360° roll (1100 ms, cubic-bezier(.3,.7,.2,1)) reads as a real wheel turning under fixed light. Reflection is a mirrored decorative copy with a radial mask and ripple lines.
+- **Controls:** glossy paint-drop swatches (`.paint`, `--swatch`), chips on glass (`.glass-panel`), header in dark glass (`.glass`), `.btn-line-light`.
+- **Rhythm:** dark → light → dark → candy → light → dark.
+- **Motion:** roll-in on load and one roll per pick. Both are removed under `prefers-reduced-motion`.
