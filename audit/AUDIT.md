@@ -190,7 +190,8 @@ Checks unchanged or still passing:
   - **Full keyboard sweeps (Tab and Shift+Tab)** at 390×844, 390×667, 768×1024 and 1440×900. Each focused target (the label for radios) was sampled at 5 points with `elementFromPoint` to detect full obscuring.
   - **Arrow keys** in both radio groups at 390×667.
   - **Page-wide checks:** contrast sweep, overflow at all four widths, console output and the network log.
-- Two "fully hidden" hits in the automated sweep were harness artifacts: focus wrapping past the document end without scrolling, and my own programmatic `.focus()` on the start element. Manual step-through confirmed the focused elements are scrolled into view.
+- Most "fully hidden" hits in the automated sweep were harness artifacts: focus wrapping past the document end without scrolling, and my own programmatic `.focus()` on the start element. Manual step-through confirmed those elements are scrolled into view.
+- **Exception:** the 768 Shift+Tab hits on the hero CTAs were real. I reproduced them manually; see K-23.
 
 ### Status of open issues
 
@@ -198,7 +199,7 @@ Checks unchanged or still passing:
 |---|---|---|---|
 | K-17 | field follows the picker on every change until the user types | **fixed** | Default state: Blue gives "Whitewall with stripe, Blue". Solid gives "Solid color band, Blue". Enlarged gives "Enlarged whitewall". Back to stripe gives "Whitewall with stripe, Blue". No button press needed. |
 | K-18 | never overwritten after the user types; "Use my current pick"; "Request this combo" re-links | **fixed** (new minor K-22) | After typing "Purple and white two-tone" and picking Yellow, the field keeps the typed text. A hint reads "Your wheel pick is now: Whitewall with stripe, Blue. Use my current pick" (button 139×44). The button applies the pick and re-links; later picks follow again. "Request this combo" re-links and keeps Notes ("4 tires please" preserved). A cleared field stays empty and offers the button. |
-| K-19 | scroll-margin 400px below 1024; scroll-padding-bottom 96px below 768 | **fixed** | Shift+Tab from the price board into the picker: every stop is 5/5 visible at 390×844, 390×667 and 768×1024 (style label at top 476px, below the sticky wheel). Forward Tab at 390: every stop is visible, and bottom-bar coverage is avoided (e.g. "Open the online store" at top 603 of 844). Arrow keys through all 10 colors at 390×667 stay 3/3 visible. At 390×667 the hero "Shop sets / Request this combo" are 2/5 visible on reverse Tab: partly covered, which passes 2.4.11 (AA) and fails only 2.4.12 (AAA). Noted as optional K-23. |
+| K-19 | scroll-margin 400px below 1024; scroll-padding-bottom 96px below 768 | **partly** (radios fixed; hero CTAs still fail, see K-23) | Shift+Tab from the price board into the picker: every stop is 5/5 visible at 390×844, 390×667 and 768×1024 (style label at top 476px, below the sticky wheel). Forward Tab at 390: every stop is visible, and bottom-bar coverage is avoided (e.g. "Open the online store" at top 603 of 844). Arrow keys through all 10 colors at 390×667 stay 3/3 visible. At 390×667 the hero "Shop sets / Request this combo" are 2/5 visible on reverse Tab: partly covered, which passes 2.4.11 (AA) and fails only 2.4.12 (AAA). See K-23. |
 | K-20 | invalid e-mail marks and focuses only E-mail | **fixed** | With an invalid e-mail and an empty phone, focus goes to `email`; only E-mail has `aria-invalid=true`, pointing to its own `-email-err`. With no contact at all, both are marked and focus goes to Phone, which is correct. With a valid phone and an invalid e-mail, focus goes to E-mail. |
 | K-10 | copy mentions the two-color combo | **fixed** | "There are three styles to pick from on the wheel; the 175/70R14 set also comes as a two-color combo." This matches register row 5 / S2. |
 | K-07 | not changed, by decision | **not fixed (accepted)** | Still no section nav at 768. Header Call and Request are present, and the page is a single scroll. Remains minor. |
@@ -218,19 +219,22 @@ Regression checks:
 | id | severity | width(s) / location | evidence | recommended fix |
 |---|---|---|---|---|
 | K-22 | minor | all / "Use my current pick" | Activating the button with Enter applies the pick, but the button then unmounts and focus falls to `<body>` (verified at 390 and 1440). A keyboard or screen-reader user loses their place at the top of the document, and nothing is announced. | After applying, move focus to the "Style and color" input (or keep the button mounted but disabled), and announce "Style and color updated" through a polite live region. |
-| K-23 | optional | 390×667 (short phones) / hero CTAs on reverse Tab | "Shop sets" and "Request this combo" are about 60% covered by the sticky wheel or bottom bar when reached with Shift+Tab. This passes AA 2.4.11. | Optionally add the same 400px scroll-margin-top to the two hero CTAs. |
+| K-23 | major | 768–1023 (and 390×667 partly) / hero "Shop sets" and "Request this combo" on reverse Tab | WCAG 2.4.11 (AA) fail. At 768×1024, Shift+Tab from the first "View this set" (page at y≈1276) moves focus to "Request this combo" and then "Shop sets". The page scrolls to y=1245, where both sit at top 88px, **entirely** under `div.sticky top-[72px]` (the sticky wheel block): 0/5 sample points visible. Reproduced in a second manual run. At 390×667 the same CTAs are about 60% covered. The pass-2 fix gave scroll-margin only to the picker radios, not to the CTAs in the same sticky-overlapped zone. | Apply the 400px scroll-margin-top below 1024px to every focusable in the hero's left column (both CTAs as well as the radios), or end the sticky container above the CTA row. Retest Shift+Tab from the price board at 768×1024, 390×844 and 390×667. |
 
 ### Score (pass 2)
 
 | | count | deduction |
 |---|---|---|
 | Critical | 0 | 0 |
-| Major | 0 | 0 |
+| Major | 1 (K-23) | −7 |
 | Minor | 2 (K-07, K-22) | −4 |
-| Optional | K-06 remainder, K-15, K-21, K-23 | 0 |
-| Adjustment | | −2: K-07 is a real tablet navigation gap that was accepted rather than solved, and short-phone focus handling (K-23) is only marginally clear of the AA threshold. Both carry polish risk on real devices beyond this harness |
+| Optional | K-06 remainder, K-15, K-21 | 0 |
+| Adjustment | | 0: the large fixes are solid (field logic, e-mail, copy, picker focus), which offsets the fragility of the sticky-wheel approach; no further bonus or penalty |
 
-**Score: 94 / 100** (pass 1: 81; baseline: 64). There are no remaining critical or major issues. Every pass-2 claim was verified independently, and no regressions were found apart from the minor focus loss in K-22.
+**Score: 89 / 100** (pass 1: 81; baseline: 64). No critical issues. One major issue remains:
+- **K-23:** the hero CTAs can receive focus entirely hidden under the sticky wheel at 768–1023px. This is a residue of K-19.
+
+The other pass-2 claims (K-10, K-17, K-18, K-20) were verified independently. A first version of this section scored 94; it was corrected after the background keyboard sweep reported the 768 failure and I reproduced it manually.
 
 ## Final assessment (implementer, 2026-12-15)
 
