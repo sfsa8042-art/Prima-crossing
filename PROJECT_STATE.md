@@ -2,7 +2,7 @@
 
 ## Current phase and next action
 Phase 1 — Company Intelligence: **BLOCKED (B9 — business identity cannot be confirmed).**
-Next action: operator decides how to resolve the identity conflict (see "Blockers"). Do not start Phases 2–10 until then.
+Next action: wait for the operator to identify the business (they are checking the Facebook page and phone). Then redo Phase 1 step 1 with that information.
 
 ## Phase status
 | Phase | Status | Outputs |
@@ -46,6 +46,7 @@ Checked 2026-12-15. Cloud container, Linux, Node 22.23.5, npm 10.9.9, pnpm 10.28
 |---|---|---|
 | 2026-12-15 | Did not request network-allowlist changes; WebSearch covers the blocked search engines | evidence (search tool works) |
 | 2026-12-15 | Stopped at Phase 1 under B9: identity unconfirmed | evidence (RESEARCH.md §1) |
+| 2026-12-15 | Operator chose to pause; operator will check the Facebook page and phone and report which business it is | operator |
 
 ## Blockers and limitations
 1. **Identity conflict (B9, blocking).** "Pima Crossing" is a shopping center (8740 E Shea Blvd, owned/operated by YAM Properties, which already publishes a property page), not a restaurant. 8608 E Shea Blvd is a restaurant pad inside that center whose recent tenants were Scottsdale Beer Company (closed), Maloney's on Shea (closed), Big Daddy's BBQ (closed) and Macayo's Mexican Food (Yelp: temporarily closed; official phone 480-590-0658). The LeadScout phone +1 480-556-9274 matched no public source. The Facebook page is login-walled, so its owner cannot be confirmed. The record looks like a conflation of the center's name with a tenant address.
