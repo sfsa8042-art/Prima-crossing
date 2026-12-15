@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-15T14:28:48.606Z",
+        "reason": "Body face only, chosen for quiet readability; identity is carried by Big Shoulders Display placard type and the live stripe wheel (DESIGN.md §3)"
+      }
+    ]
+  }
+}
