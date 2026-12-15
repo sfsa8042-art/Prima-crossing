@@ -164,6 +164,31 @@ check('"Use my current pick" restores picker value', (await page.locator('input[
   await m.close()
 }
 
+// 7e. Reverse-Tab sweeps (K-23): every focus stop must be at least partly visible (elementFromPoint at 5 points)
+for (const [w, h] of [[390, 844], [390, 667], [768, 1024]]) {
+  const m = await browser.newPage({ viewport: { width: w, height: h }, reducedMotion: 'reduce' })
+  await m.goto(URL, { waitUntil: 'networkidle' })
+  await m.addStyleTag({ content: 'html{scroll-behavior:auto!important}' })
+  await m.locator('#sets a[href*="kustomtires.com/products"]').first().focus()
+  const hidden = []
+  for (let i = 0; i < 12; i++) {
+    await m.keyboard.press('Shift+Tab')
+    const r = await m.evaluate(() => {
+      const a = document.activeElement
+      if (!a || a === document.body) return null
+      const t = a.matches('input[type=radio]') ? a.closest('label') : a
+      const b = t.getBoundingClientRect()
+      const pts = [[0.5, 0.5], [0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]].map(([x, y]) => [b.left + b.width * x, b.top + b.height * y])
+      const visible = pts.filter(([x, y]) => { const e = document.elementFromPoint(x, y); return e && (t.contains(e) || e.contains(t)) }).length
+      return { label: (a.textContent || a.value || a.tagName).trim().slice(0, 24), visible }
+    })
+    if (!r) break
+    if (r.visible === 0) hidden.push(r.label)
+  }
+  check(`${w}x${h} reverse Tab: no focus stop fully hidden (K-23)`, hidden.length === 0, hidden.join(', '))
+  await m.close()
+}
+
 // 8. Accessibility audit (fallback): form labels, accessible names, contrast of all visible text
 await page.reload({ waitUntil: 'networkidle' })
 const a11y = await page.evaluate(() => {

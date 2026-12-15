@@ -142,6 +142,8 @@ function Hero(props: PickerProps & { onRequest: () => void }) {
           <p className="mt-2 text-xs text-steel">
             Set prices as published on kustomtires.com, observed {PRICE_OBSERVED}, to be confirmed.
           </p>
+          {/* The sticky wheel's container ends with the picker, so it can never cover the CTAs below (audit K-23) */}
+          <div>
           <div className="sticky top-[72px] z-10 -mx-5 mt-6 bg-wall px-5 py-2 lg:hidden">
             <figure className="mx-auto max-w-[220px] sm:max-w-[280px]">
               <Wheel style={style} color={hexOf(color)} colorName={color} />
@@ -150,6 +152,7 @@ function Hero(props: PickerProps & { onRequest: () => void }) {
           </div>
           <div className="mt-6 lg:mt-8">
             <Picker {...props} />
+          </div>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <a className="btn btn-dark" href="#sets">Shop sets</a>
