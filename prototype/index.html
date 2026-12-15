@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prototype — Kustom Tires (unofficial concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#F6F6F3;--rubber:#17171A;--oxblood:#5A1424;--chrome:#8A8F98;--steel:#50555E;--stripe:#D3261F;
+--display:'Big Shoulders Display',Impact,sans-serif;--text:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--wall);color:var(--rubber);font:400 17px/1.55 var(--text)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.banner{background:var(--rubber);color:var(--wall);font-size:13px;padding:8px 0}
+header{border-bottom:1px solid var(--chrome)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.mark{font:900 30px/1 var(--display);letter-spacing:-.01em}
+.mark span{display:inline-block;width:10px;height:30px;background:var(--stripe);margin-left:6px;vertical-align:-4px;border-radius:2px;transition:background .28s}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px var(--text);text-decoration:none;border:2px solid var(--rubber)}
+.btn.dark{background:var(--rubber);color:var(--wall)}.btn.line{color:var(--rubber)}
+nav{display:flex;gap:12px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:64px 0 80px}
+h1{font:900 clamp(56px,8vw,104px)/.9 var(--display);letter-spacing:-.01em}
+.lede{font-size:20px;max-width:34ch;margin:20px 0 28px;color:var(--steel)}
+.lede b{color:var(--rubber)}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:600;margin-bottom:10px}
+.styles{display:flex;flex-wrap:wrap;gap:8px}
+.styles label{border:2px solid var(--rubber);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:500}
+.styles input{position:absolute;opacity:0}
+.styles input:checked+span{}
+.styles label:has(input:checked){background:var(--rubber);color:var(--wall)}
+.swatches{display:grid;grid-template-columns:repeat(5,auto);gap:10px 14px;justify-content:start}
+.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;cursor:pointer}
+.sw input{position:absolute;opacity:0}
+.chip{width:44px;height:44px;border-radius:50%;border:3px solid var(--rubber);box-shadow:inset 0 0 0 4px var(--wall)}
+.sw:has(input:checked) .chip{box-shadow:inset 0 0 0 4px var(--wall),0 0 0 3px var(--wall),0 0 0 5px var(--rubber)}
+.sw:has(input:checked){font-weight:600}
+.sw:has(input:focus-visible) .chip{outline:3px solid var(--rubber);outline-offset:4px}
+.ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.wheel{width:100%;max-width:540px;justify-self:center;animation:roll .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes roll{from{transform:translateX(40%) rotate(140deg);opacity:0}to{transform:none;opacity:1}}
+.caption{font-size:13px;color:var(--steel);text-align:center;margin-top:8px}
+.board{background:var(--rubber);color:var(--wall);padding:80px 0}
+h2{font:900 clamp(40px,5vw,64px)/.95 var(--display)}
+.board table{width:100%;border-collapse:collapse;margin-top:32px}
+.board th{font:500 14px var(--text);color:#B9BDC4;text-align:left;padding:0 12px 12px 0;border-bottom:1px solid #3a3a40}
+.board td{padding:20px 12px 20px 0;border-bottom:1px solid #3a3a40;vertical-align:middle}
+.size{font:800 30px var(--display)}
+.price{font:900 34px var(--display)}
+.board a{color:var(--wall)}
+.note{font-size:14px;color:#B9BDC4;margin-top:16px}
+.req{background:var(--oxblood);color:var(--wall);padding:80px 0}
+.req .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+.ph{background:#fff3;border:1px dashed #fff8;padding:2px 6px;font-size:14px}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+input.t,textarea{width:100%;min-height:48px;border:2px solid var(--wall);background:transparent;color:var(--wall);padding:10px 12px;font:inherit;border-radius:0}
+@media (max-width:820px){.hero,.req .wrap{grid-template-columns:1fr}.hero{padding-top:32px}nav .line{display:none}.board td:nth-child(2),.board th:nth-child(2){display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="banner"><div class="wrap">Unofficial design concept for Kustom Tires LLC — not the business's website. Nothing on this page sends or sells anything.</div></div>
+<header><div class="wrap"><div class="mark">Kustom Tires<span id="markStripe"></span></div>
+<nav><a class="btn line" href="tel:+18004994169">Call (800) 499-4169</a><a class="btn dark" href="#request">Request a custom set</a></nav></div></header>
+<main class="wrap hero">
+ <div>
+  <h1>Your color.<br>Your stripe.<br>Rolling on 13s.</h1>
+  <p class="lede">Custom whitewalls and colored stripes, hand-finished in Arizona for 13" and 14" lowrider tires. <b>Sets from $550.</b></p>
+  <fieldset><legend>Stripe style</legend><div class="styles" id="styles"></div></fieldset>
+  <fieldset><legend>Color: <span id="cname">Red</span></legend><div class="swatches" id="sw"></div></fieldset>
+  <div class="ctas"><a class="btn dark" href="#sets">Shop sets</a><a class="btn line" href="#request">Request this combo</a></div>
+ </div>
+ <div><svg class="wheel" id="wheel" viewBox="0 0 400 400" role="img"></svg><p class="caption">Illustration — preview colors are approximate.</p></div>
+</main>
+<section class="board" id="sets"><div class="wrap">
+ <h2>Sets and prices</h2>
+ <table><thead><tr><th>Size</th><th>Tire</th><th>Style</th><th>Set price</th><th></th></tr></thead><tbody>
+ <tr><td class="size">155/80R13</td><td>Travelstar</td><td>5/8" whitewall with 1/4" colored stripe</td><td class="price">$550</td><td><a href="#">View set</a></td></tr>
+ <tr><td class="size">155/80R13</td><td>Vemon Power</td><td>Colored stripes</td><td class="price">$580</td><td><a href="#">View set</a></td></tr>
+ <tr><td class="size">155/80R13</td><td>Vemon Power</td><td>Solid color around the whitewall</td><td class="price">$580</td><td><a href="#">View set</a></td></tr>
+ <tr><td class="size">155/80R13</td><td>Travelstar</td><td>Enlarged 1-1/8" whitewall</td><td class="price">$550</td><td><a href="#">View set</a></td></tr>
+ <tr><td class="size">175/70R14</td><td>Travelstar</td><td>Two-color combo</td><td class="price">$625</td><td><a href="#">View set</a></td></tr>
+ </tbody></table>
+ <p class="note">Prices as published on kustomtires.com, observed 15 Dec 2026 — to be confirmed. <span class="ph">[[PLACEHOLDER: how many tires in a set]]</span></p>
+</div></section>
+<section class="req" id="request"><div class="wrap">
+ <div><h2>Want a combo that isn't listed?</h2><p class="lede" style="color:#f6f6f3cc">Tell us your size and colors. <span class="ph">[[PLACEHOLDER: turnaround time]]</span></p></div>
+ <form><label class="f" for="n">Name</label><input class="t" id="n"><label class="f" for="s">Tire size</label><input class="t" id="s" placeholder="155/80R13"><label class="f" for="m">Colors and notes</label><textarea id="m" rows="3"></textarea></form>
+</div></section>
+<script>
+const COLORS={Mustard:'#D4A017',Silver:'#B9BDC4',Yellow:'#F2D22E',Green:'#1F9D55',Orange:'#EE7D1B',Pink:'#EC6FA6',Purple:'#7A4DC8',Blue:'#2F6EDF',Red:'#D3261F',White:'#FFFFFF'};
+const STYLES={stripe:'Whitewall + stripe',solid:'Solid color band',enlarged:'Enlarged whitewall'};
+let color='Red',style='stripe';
+function ring(r1,r2,fill){return `<circle cx="200" cy="200" r="${(r1+r2)/2}" fill="none" stroke="${fill}" stroke-width="${r2-r1}"/>`}
+function wheel(){const c=COLORS[color];let s='';
+ s+=ring(176,192,'#202024');for(let i=0;i<60;i++){const a=i*6*Math.PI/180;s+=`<line x1="${200+177*Math.cos(a)}" y1="${200+177*Math.sin(a)}" x2="${200+191*Math.cos(a)}" y2="${200+191*Math.sin(a)}" stroke="#2c2c31" stroke-width="3"/>`}
+ s+=ring(126,176,'#17171A');
+ if(style==='stripe'){s+=ring(134,152,'#F6F6F3');s+=ring(152,158,c)}
+ if(style==='solid'){s+=ring(134,150,'#F6F6F3');s+=ring(150,164,c)}
+ if(style==='enlarged'){s+=ring(134,166,'#F6F6F3')}
+ s+=`<defs><radialGradient id="ch" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#b9bdc4"/><stop offset="1" stop-color="#6b7079"/></radialGradient></defs>`;
+ s+=ring(112,126,'url(#ch)');s+=`<circle cx="200" cy="200" r="112" fill="#2a2b30"/>`;
+ for(let i=0;i<72;i++){const a=i*5*Math.PI/180,o=(i%2?1:-1)*0.32;s+=`<line x1="${200+30*Math.cos(a)}" y1="${200+30*Math.sin(a)}" x2="${200+111*Math.cos(a+o)}" y2="${200+111*Math.sin(a+o)}" stroke="#d6d9de" stroke-width="1.1"/>`}
+ s+=`<circle cx="200" cy="200" r="32" fill="url(#ch)"/><path d="M160 192h80v16h-80z" fill="url(#ch)" stroke="#6b7079"/><circle cx="200" cy="200" r="13" fill="${style==='enlarged'?'#B9BDC4':c}" stroke="#6b7079"/>`;
+ const w=document.getElementById('wheel');w.innerHTML=s;w.setAttribute('aria-label',`Illustrated wire wheel with ${style==='enlarged'?'an enlarged whitewall':STYLES[style].toLowerCase()+' in '+color.toLowerCase()}`);
+ document.getElementById('cname').textContent=style==='enlarged'?'not used for this style':color;
+ document.documentElement.style.setProperty('--stripe',c)}
+document.getElementById('styles').innerHTML=Object.entries(STYLES).map(([k,v])=>`<label><input type="radio" name="st" value="${k}" ${k===style?'checked':''}><span>${v}</span></label>`).join('');
+document.getElementById('sw').innerHTML=Object.entries(COLORS).map(([k,v])=>`<label class="sw"><input type="radio" name="c" value="${k}" ${k===color?'checked':''}><span class="chip" style="background:${v}"></span>${k}</label>`).join('');
+document.addEventListener('change',e=>{if(e.target.name==='c')color=e.target.value;if(e.target.name==='st')style=e.target.value;wheel()});
+wheel();
+</script>
+</body></html>

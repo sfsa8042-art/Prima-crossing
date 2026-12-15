@@ -1,62 +1,89 @@
-# PROJECT_STATE
+# PROJECT_STATE — «Kustom Tires» (Scottsdale, AZ) — unofficial demo for a prospect
 
 ## Current phase and next action
-Phase 1 — Company Intelligence: **BLOCKED (B9 — business identity cannot be confirmed).**
-Next action: wait for the operator to identify the business (they are checking the Facebook page and phone). Then redo Phase 1 step 1 with that information.
+Phase 8 — Independent audit. Next action: baseline screenshots at 390/768/1440/1920 → independent reviewer subagent → audit/AUDIT.md.
 
 ## Phase status
 | Phase | Status | Outputs |
 |---|---|---|
-| 0 Environment preflight | done | this file |
-| 1 Company intelligence | blocked (identity) | research/RESEARCH.md §1, research/SOURCES.json |
-| 2–10 | not started | |
+| 0 Environment preflight | done (2026-12-15) | this file |
+| 1 Company intelligence | done | research/RESEARCH.md §1, research/SOURCES.json, research/screenshots/current-*.png |
+| 2 Assets & reputation | done | research/ASSETS.json, RESEARCH.md §2 |
+| 3 Competition | done (search-based, see limitations) | RESEARCH.md §3 |
+| 4 Strategy | done | strategy/WEBSITE_PLAN.md |
+| 5 Creative direction | done | DESIGN.md §1–6 |
+| 6 Prototype | done | prototype/index.html, prototype/screenshots/, DESIGN.md §8 |
+| 7 Implementation | done — build passes, 41/41 tests | site/ |
+| 8 Audit | in progress | |
+| 9 Refinement | not started | |
+| 10 Pitch pack | not started | |
 
 ## Environment and tools
-Checked 2026-12-15. Cloud container, Linux, Node 22.23.5, npm 10.9.9, pnpm 10.28.0, TypeScript 6.0.2. Repo was empty (no commits).
+Checked 2026-12-15. Cloud container (Ubuntu 24.04), Node 22.23.5, npm 10.9.9, pnpm 10.28.0. Network: limited allowlist (Default environment).
 
 | Capability or tool | Status | Limitations | Fallback | Evidence of use |
 |---|---|---|---|---|
-| Web search | Available | US-only search tool; exact-match operators not always honoured | — | 8 queries on 2026-12-15 (see SOURCES.json) |
-| Page fetching | Available with limitations | network allowlist: bing, duckduckgo, openstreetmap.org, explore.overturemaps.org, images.unsplash.com blocked; yelp.com returns 403 to direct requests | web-fetch agent / search-result snippets | facebook.com fetch → login wall |
-| Browser automation (Playwright 1.63, Chromium) | Available with limitations | Chromium only (no WebKit/Firefox) | none needed | `require('playwright')` ok |
-| Playwright MCP | Available | headless Chromium | — | not yet used |
-| Image inspection | Available | — | — | not yet used |
-| Astryx | Available with limitations | listed as skill; `astryx` CLI not on PATH | hand-built CSS-variable token set | not yet used |
-| 21st.dev | Available (MCP, key proxy-injected) | component licences must be checked per item | project-written components | not yet used |
-| Impeccable | Available (skill + reviewer agents) | — | Phase 8 written audit method | not yet used |
-| Frontend Design | Available (skill) | — | Phase 5 method | not yet used |
-| UI/UX Pro Max | Available (skill) | supporting research only | Phase 3 analysis | not yet used |
-| Emil Design Engineering | Available (skills) | — | DESIGN.md motion system | not yet used |
-| Chrome DevTools | Unavailable (no MCP) | — | Playwright console/network capture; Lighthouse + axe-core as npm dev deps (needs operator approval) | — |
-| Lighthouse / axe-core | Requires operator approval | not installed; npm registry reachable | install as dev deps on approval | — |
-| Deployment (Vercel token present) | Not required | B8: deploy forbidden without client authorization | local preview + DEPLOYMENT.md | — |
+| Web search | Available | US-only; no exact-match operators | — | ~16 queries (SOURCES.json S12–S21 and identity searches) |
+| Page fetching (curl / web-fetch agent) | Available with limitations | kustomtires.com + cdn.shopify.com added to allowlist with user approval this session; yelp/mapquest/youtube/dnb/bizprofile/competitor sites blocked or 403 | search-result content, labelled | S1–S2 fetched; BBB via web-fetch agent |
+| Browser automation (Playwright 1.63, Chromium) | Available with limitations | Chromium only | — | research/screenshots, prototype/screenshots, site/tests/e2e.mjs |
+| Playwright MCP | Available | — | scripted Playwright used instead | — |
+| Image inspection | Available | — | — | product photo contact sheet reviewed; all screenshots reviewed |
+| Astryx | Unavailable in practice | skill listed but `astryx` CLI not on PATH | hand-built token set (Tailwind @theme + CSS vars, DESIGN.md §3) | — |
+| 21st.dev | Available | site library is SaaS-dominated, no relevant automotive references | project-written components (no third-party components → no licence obligations) | `find` "product color configurator hero" → principle "product demo in the hero" (RESEARCH §3.1) |
+| Impeccable | Available (skill + reviewer agents) | — | — | Phase 8 reviewer (pending) |
+| Frontend Design | Available | — | — | skill loaded in Phase 5; calibration check recorded in DESIGN.md §2 |
+| UI/UX Pro Max | Available, not used | supporting only | Phase 3 analysis | — |
+| Emil Design Engineering | Available, not used | — | motion system in DESIGN.md §3 (one load moment, reduced-motion) | — |
+| Chrome DevTools MCP | Unavailable | — | Playwright console/network capture | e2e.mjs checks console errors, requests |
+| axe-core / Lighthouse | Requires operator approval (not installed) | — | scripted a11y audit in e2e.mjs (contrast via canvas-normalised colours, labels, names, target size, keyboard) — negative control verified it flags a 1.44:1 probe | e2e.mjs §8 |
+| Deployment | Not required / forbidden (B8) | Vercel token present in env — not used | local preview | — |
 
 ### Source reachability
 | Source | Result |
 |---|---|
-| facebook.com/255054054624402 | Login wall (302 → /login). Content not viewable (B4). |
-| Business website | None found; LeadScout found none. |
-| Google Maps | Host reachable (200); place listing not yet resolved |
-| Yelp | 403 to direct fetch; listings visible via search results |
-| Instagram | Host reachable; no profile identified |
-| OpenStreetMap / Overture explorer | Blocked by network policy |
+| kustomtires.com | reachable after allowlist update; rendered 390/1440 |
+| facebook.com/1810684925923033 | login wall (B4) |
+| facebook.com/kustomtires | title only |
+| Instagram /kustomtires | HTTP 429, not retried |
+| Yelp biz page | 403; snippets via search |
+| BBB profile | read via web-fetch agent |
+| Google Maps | page loads, no extractable data |
+| MapQuest, YouTube, D&B, bizprofile, competitor sites | host not on allowlist — used search results; not requested (marginal value vs widening network) |
 
 ## Decisions
 | Date | Decision | Basis |
 |---|---|---|
-| 2026-12-15 | Did not request network-allowlist changes; WebSearch covers the blocked search engines | evidence (search tool works) |
-| 2026-12-15 | Stopped at Phase 1 under B9: identity unconfirmed | evidence (RESEARCH.md §1) |
-| 2026-12-15 | Operator chose to pause; operator will check the Facebook page and phone and report which business it is | operator |
+| 2026-12-15 | Archived previous, unrelated prospect work to archive/pima-crossing/ (git mv) — this kit is a new prospect | evidence (different business) |
+| 2026-12-15 | Added www.kustomtires.com, kustomtires.com, cdn.shopify.com to environment allowlist | user approved the environment change prompt |
+| 2026-12-15 | Identity confirmed: name + phone (LeadScout & BBB) + owner (BBB & e-mail on own domain) + website agree; address conflict recorded, not a B9 stop | evidence RESEARCH §1.1 |
+| 2026-12-15 | Business reclassified: custom whitewall/colored-stripe specialist for lowrider tires, not general repair | evidence S2, S5 |
+| 2026-12-15 | Booking → simulated "custom set request" flow; shop links to existing Shopify checkout | Feature Decision Register |
+| 2026-12-15 | Single page; direction A "Show placard" | DESIGN.md §2 scores |
+| 2026-12-15 | No business photos in build (mode B); original SVG wheel + labelled photo slots | B5, D |
+| 2026-12-15 | E-mail address not shown on page (personal address, not published by the business) → placeholder | B2 caution |
+| 2026-12-15 | axe-core not installed (Phase 0 marks test deps as needing operator approval); scripted fallback | B7, Phase 0 step 4 |
 
 ## Blockers and limitations
-1. **Identity conflict (B9, blocking).** "Pima Crossing" is a shopping center (8740 E Shea Blvd, owned/operated by YAM Properties, which already publishes a property page), not a restaurant. 8608 E Shea Blvd is a restaurant pad inside that center whose recent tenants were Scottsdale Beer Company (closed), Maloney's on Shea (closed), Big Daddy's BBQ (closed) and Macayo's Mexican Food (Yelp: temporarily closed; official phone 480-590-0658). The LeadScout phone +1 480-556-9274 matched no public source. The Facebook page is login-walled, so its owner cannot be confirmed. The record looks like a conflation of the center's name with a tenant address.
-2. Facebook content is login-limited (B4).
-3. No prompt-injection attempts observed.
+1. Address conflict: Scottsdale (Yelp/MapQuest/LeadScout/Facebook title) vs Tempe + Phoenix (BBB). 9375 E Shea is an office complex.
+2. Reviews not accessible (Yelp 403, Facebook login, Google dynamic) → reputation unknown; no reviews used.
+3. Competitor analysis from search summaries, not rendered pages.
+4. Three Facebook URLs; ownership of the numeric id unverifiable.
+5. No prompt-injection attempts observed in retrieved content.
 
 ## Client questions (single prioritised list)
-1. Which business is the client: the Pima Crossing shopping center (YAM Properties), a specific restaurant at 8608 E Shea Blvd, or another business? *(operator first)*
-2. Who answers +1 480-556-9274, and whose Facebook page is 255054054624402?
-(Remaining questions from E.5, such as services, hours, email, logo, booking provider and legal name, follow once identity is settled.)
+1. Which address should customers use (Scottsdale 9375 E Shea Ste 100, Tempe 1430 W Broadway, Phoenix 4642 N 103rd Ave), and do customers visit at all?
+2. Is (800) 499-4169 the number customers should call? Which e-mail should be public?
+3. Opening hours.
+4. How many tires are in a "set"; is mounting/balancing included; shipping area and cost; tax.
+5. Other sizes you can stripe; can customers bring their own tires, and at what price?
+6. Turnaround time and how custom requests should be received (e-mail, phone, form destination).
+7. Durability, browning and care instructions (for the FAQ).
+8. Short description of the hand-finishing process.
+9. Permission to use your 13 product photos (pitch/ASSET_PERMISSION_REQUEST.md) and any shop / customer-car photos.
+10. Approve or adjust the proposed identity (wordmark, colors, type) and confirm the 10 color swatch values.
+11. Are prices still $550 / $580 / $580 / $550 / $625 (observed 15 Dec 2026)?
+12. Which Facebook page is current (/kustomtires, id 1810684925923033, /kustomtouchandwheels); Instagram and YouTube handles?
+13. Permission to quote customer reviews (Facebook / Yelp), and any matched before/after photos.
 
 ## Remaining work
-Phases 1–10 after identity is resolved.
+Phases 8–10. Future (needs client): real photos, reviews, before/after, live request destination, real domain/hosting.

@@ -1,0 +1,16 @@
+[
+ {"url":"https://www.facebook.com/255054054624402","type":"social","accessed":"2026-12-15","status":"unavailable","reason":"login wall","facts":[]},
+ {"url":"https://yamproperties.com/properties/pima-crossing/","type":"owner website (shopping center)","accessed":"2026-12-15","status":"used","via":"search result","facts":["Pima Crossing = shopping center at 8740 E Shea Blvd","anchor PGA TOUR Superstore","tenants"]},
+ {"url":"https://www.commercialcafe.com/commercial-property/us/az/scottsdale/pima-crossing-1/","type":"directory","accessed":"2026-12-15","status":"used","via":"search result","facts":["center location NW corner Shea/Pima","size"]},
+ {"url":"https://rebusinessonline.com/yam-properties-buys-238275-sf-pima-crossing-shopping-center-in-scottsdale-for-51-5m/","type":"press","accessed":"2026-12-15","status":"used","via":"search result","facts":["YAM Properties ownership"]},
+ {"url":"https://scottsdale.com/blog/post/new-tenants-choose-scottsdale-101-sonora-village-and-prima-crossing-centers","type":"press","accessed":"2026-12-15","status":"used","via":"search result","facts":["Kodo Sushi, Ascension Skin openings","operated by YAM"]},
+ {"url":"https://www.yelp.com/biz/scottsdale-beer-company-scottsdale","type":"review directory","accessed":"2026-12-15","status":"used","via":"search result","facts":["8608 E Shea Blvd","CLOSED"]},
+ {"url":"https://www.yelp.com/biz/maloneys-on-shea-scottsdale","type":"review directory","accessed":"2026-12-15","status":"used","via":"search result","facts":["8608 E Shea Blvd","CLOSED"]},
+ {"url":"https://www.yelp.com/biz/big-daddys-bbq-scottsdale-2","type":"review directory","accessed":"2026-12-15","status":"used","via":"search result","facts":["8608 E Shea Blvd","CLOSED"]},
+ {"url":"https://m.yelp.com/biz/macayos-mexican-food-scottsdale","type":"review directory","accessed":"2026-12-15","status":"used","via":"search result","facts":["8608 E Shea Blvd","temporarily closed (Apr 2026)"]},
+ {"url":"https://www.macayo.com/restaurants/scottsdale/","type":"tenant official site","accessed":"2026-12-15","status":"used","via":"search result","facts":["phone 480-590-0658 for 8608 E Shea"]},
+ {"url":"https://ktar.com/arizona-news/macayos-to-shut-down-scottsdale-restaurant-before-end-of-august","type":"press","accessed":"2026-12-15","status":"irrelevant","reason":"2017 closure of a different Macayo's (Scottsdale Rd & Shea)","facts":[]},
+ {"url":"web search: \"480-556-9274\"","type":"search","accessed":"2026-12-15","status":"used","facts":["no public match for LeadScout phone"]},
+ {"url":"https://www.yelp.com/search","type":"directory","accessed":"2026-12-15","status":"unavailable","reason":"HTTP 403 to direct fetch","facts":[]},
+ {"url":"https://explore.overturemaps.org","type":"map","accessed":"2026-12-15","status":"unavailable","reason":"blocked by session network policy","facts":[]}
+]
