@@ -98,3 +98,12 @@ None within scope. Future (needs client): real photos, reviews, before/after, li
 
 ## Pass 5 (16 Dec 2026)
 - Removed patterns that make the site read as machine-made (see audit/AUDIT.md "Pass 5"). Body font changed to Barlow (new dependency @fontsource/barlow, OFL; Instrument Sans removed). Tests 54/54. Disclosures unchanged.
+
+## Deployment (16 Dec 2026)
+- **Authorization (B8):** the operator asked "deploy it to vercel" in this session. This is operator authorization only; it is not permission from Kustom Tires (B1). The site stays an unofficial concept.
+- Deployed the static build (`site/dist`) through the Vercel API to the operator's team `sfsa8042-arts-projects`, project `kustom-tires-concept` (hobby, no cost).
+  - Production: https://kustom-tires-concept.vercel.app
+  - Deployment: dpl_5TMAf55VhmoxT9fZYMHUZR2rEwyC
+- Verified live: HTTP 200; `noindex, nofollow` meta tag and `robots.txt` Disallow are served; concept banner and "(concept)" title kept; no console errors; fonts load; the form makes no network request.
+- Not done: no custom domain, no Git integration, no analytics, nothing sent to the business. To take the site down, delete the project in the Vercel dashboard.
+- The Default cloud environment allowlist gained `kustom-tires-concept.vercel.app` (operator-approved), used for verification only.
