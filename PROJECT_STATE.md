@@ -95,3 +95,6 @@ None within scope. Future (needs client): real photos, reviews, before/after, li
 - Done: dusk "golden hour" hero stage with an upgraded wheel illustration (reflection, glow, grain, vignette, roll on each pick), glossy swatches, a light price placard, a dark "Up close" section with macro close-ups and film-strip photo slots, a candy-paint request form, and a dark glass header.
 - Tests: 54/54. Screenshots: audit/screenshots/pass-4/; pitch screenshots regenerated. Details: audit/AUDIT.md "Pass 4", DESIGN.md §9.
 - Not done: the independent reviewer has not re-scored pass 4. Policy constraints are unchanged (no deployment, nothing sent, no business photos).
+
+## Pass 5 (16 Dec 2026)
+- Removed patterns that make the site read as machine-made (see audit/AUDIT.md "Pass 5"). Body font changed to Barlow (new dependency @fontsource/barlow, OFL; Instrument Sans removed). Tests 54/54. Disclosures unchanged.

@@ -10,7 +10,7 @@ function T({ children }: { children: string }) {
       {parts.map((p, i) =>
         p.startsWith('[[PLACEHOLDER') ? (
           <span key={i} className="placeholder" data-placeholder>
-            {p}
+            To confirm: {p.slice(14, -2).trim()}
           </span>
         ) : (
           p
@@ -43,7 +43,7 @@ function Header() {
         </a>
         <nav aria-label="Main" className="hidden items-center gap-2 text-sm font-medium lg:flex [&>a]:px-2 [&>a]:py-3">
           <a href="#sets" className="hover:underline">Sets and prices</a>
-          <a href="#made" className="hover:underline">Up close</a>
+          <a href="#made" className="hover:underline">How it's made</a>
           <a href="#faq" className="hover:underline">Questions</a>
           <a href="#contact" className="hover:underline">Contact</a>
         </nav>
@@ -77,7 +77,7 @@ function Picker({ style, color, setStyle, setColor }: PickerProps) {
           {STYLES.map((s) => (
             <label
               key={s.id}
-              className="chip relative cursor-pointer rounded-full border border-white/35 bg-white/[.04] px-4 py-[10px] text-sm font-medium text-wall has-[:checked]:border-wall has-[:checked]:bg-wall has-[:checked]:text-rubber has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-wall"
+              className="chip relative cursor-pointer rounded-[4px] border border-white/35 bg-white/[.04] px-4 py-[10px] text-sm font-medium text-wall has-[:checked]:border-wall has-[:checked]:bg-wall has-[:checked]:text-rubber has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-wall"
             >
               <input
                 type="radio"
@@ -110,7 +110,7 @@ function Picker({ style, color, setStyle, setColor }: PickerProps) {
               />
               <span
                 aria-hidden
-                className="paint block h-11 w-11 rounded-full peer-checked:shadow-[0_0_0_3px_#100d14,0_0_0_5px_var(--color-wall),0_6px_18px_-4px_var(--swatch)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-6 peer-focus-visible:outline-wall"
+                className="paint block h-11 w-11 rounded-[3px] peer-checked:shadow-[0_0_0_3px_#100d14,0_0_0_5px_var(--color-wall)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-6 peer-focus-visible:outline-wall"
                 style={{ '--swatch': c.hex } as CSSProperties}
               />
               {c.name}
@@ -149,17 +149,12 @@ function Hero(props: PickerProps & { rotation: number; onRequest: () => void }) 
     <section id="top" aria-labelledby="hero-title" className="stage on-dark pt-10 pb-16 text-wall md:pt-16 md:pb-24">
       <div className="container-k grid items-center gap-x-12 gap-y-8 lg:grid-cols-[1.05fr_1fr]">
         <div className="lg:row-span-2">
-          <p className="eyebrow hidden sm:block">Scottsdale, Arizona · 13" and 14" lowrider tires</p>
-          <h1 id="hero-title" className="display hero-title sm:mt-4 text-[clamp(56px,14vw,108px)]">
-            Your color.
-            <br />
-            Your stripe.
-            <br />
-            Rolling on 13s.
+          <h1 id="hero-title" className="display hero-title text-[clamp(52px,13.5vw,96px)] [&>span]:block [&>span]:whitespace-nowrap">
+            <span>Color stripes</span>
+            <span>for 13s and 14s</span>
           </h1>
-          <span aria-hidden className="stripe-fill mt-6 block h-[6px] w-24 rounded-full" style={{ background: 'var(--stripe)', boxShadow: '0 0 24px var(--stripe)' }} />
           <p className="mt-6 max-w-[36ch] text-[19px] text-wall/85 md:text-[20px]">
-            Custom whitewalls and colored stripes for 13" and 14" lowrider tires, from Kustom Tires in Scottsdale, Arizona.{' '}
+            Whitewalls with a colored stripe, solid color bands and enlarged whitewalls for lowrider tires, from Kustom Tires in Scottsdale, Arizona.{' '}
             <strong className="font-semibold text-wall">Sets from $550.</strong>
           </p>
           <p className="mt-2 text-xs text-mist">
@@ -173,7 +168,7 @@ function Hero(props: PickerProps & { rotation: number; onRequest: () => void }) 
                 <figcaption className="mt-1 text-center text-xs text-mist">Illustration. Preview colors are approximate.</figcaption>
               </figure>
             </div>
-            <div className="glass-panel mt-6 lg:mt-10">
+            <div className="ruled mt-6 lg:mt-10">
               <Picker {...props} />
             </div>
           </div>
@@ -250,8 +245,7 @@ function Made({ color, rotation }: { color: ColorName; rotation: number }) {
   return (
     <section id="made" aria-labelledby="made-title" className="night on-dark py-16 text-wall md:py-24">
       <div className="container-k">
-        <p className="eyebrow">Up close</p>
-        <h2 id="made-title" className="display mt-3 text-[clamp(44px,6vw,68px)]">How it's made</h2>
+        <h2 id="made-title" className="display text-[clamp(44px,6vw,68px)]">How it's made</h2>
         <p className="mt-4 max-w-[62ch] text-[19px] text-wall/85">
           The colored stripes are a clean-cut, high-quality liquid rubber coating on the tire's sidewall. There are three
           styles to pick from on the wheel; the 175/70R14 set also comes as a two-color combo.
@@ -289,11 +283,10 @@ function Photos() {
         Kustom Tires already has strong photos of its work. They will appear here once the business gives permission.
       </p>
       <ul aria-labelledby="photos-title" className="filmstrip mt-8">
-        {slots.map((s, i) => (
+        {slots.map((s) => (
           <li key={s} className="frame">
-            <span aria-hidden className="frame-no">{String(i + 1).padStart(2, '0')}</span>
             <span className="text-sm text-wall/85">
-              <T>{`[[PLACEHOLDER: photo — ${s.toLowerCase()}]]`}</T>
+              <T>{`[[PLACEHOLDER: photo of ${s.charAt(0).toLowerCase() + s.slice(1)}]]`}</T>
             </span>
           </li>
         ))}
@@ -343,7 +336,7 @@ function RequestForm({ pick, combo, edited, onEdit, onUsePick }: ComboProps) {
 
   if (sent) {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="glass-panel">
+      <div ref={statusRef} tabIndex={-1} role="status" className="ruled">
         <p className="display text-[40px]">Request ready</p>
         <p className="mt-3 max-w-[48ch]">
           This is a demonstration, so nothing was sent. On a live site, this request would go straight to Kustom Tires.
@@ -356,7 +349,7 @@ function RequestForm({ pick, combo, edited, onEdit, onUsePick }: ComboProps) {
   }
 
   return (
-    <form noValidate onSubmit={submit} aria-describedby={`${id}-demo`} className="glass-panel">
+    <form noValidate onSubmit={submit} aria-describedby={`${id}-demo`} className="ruled">
       <p id={`${id}-demo`} className="mb-2 text-sm text-wall/85">Demonstration form: nothing is sent.</p>
       <label className="mt-4 block font-semibold" htmlFor={`${id}-name`}>Name</label>
       <input id={`${id}-name`} name="name" autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name-err` : undefined} />
@@ -475,7 +468,7 @@ function Contact() {
             <a className="underline underline-offset-4" href={BUSINESS.shopUrl} target="_blank" rel="noopener">kustomtires.com store</a>
             {' and '}
             <a className="underline underline-offset-4" href={BUSINESS.facebookUrl} target="_blank" rel="noopener">Facebook</a>{' '}
-            <T>[[PLACEHOLDER: confirm the official Facebook page]]</T>
+            <T>[[PLACEHOLDER: that this is the official Facebook page]]</T>
           </>)}
         </dl>
       </div>

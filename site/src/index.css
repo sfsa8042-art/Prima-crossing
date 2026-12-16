@@ -10,7 +10,7 @@
   --color-mist: #b9bdc4;
   --color-line: #3a3a40;
   --font-display: 'Big Shoulders Display', Impact, 'Arial Narrow', sans-serif;
-  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-sans: 'Barlow', system-ui, sans-serif;
   --text-xs: 13px;
   --text-sm: 15px;
   --text-base: 17px;
@@ -66,7 +66,7 @@ body {
   justify-content: center;
   min-height: 48px;
   padding: 0 22px;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 2px solid currentColor;
   font-weight: 600;
   text-decoration: none;
@@ -90,13 +90,6 @@ body {
 .btn-line-light { color: var(--color-wall); border-color: rgb(246 246 243 / .7); background: rgb(255 255 255 / .04); }
 .btn-line-light:hover { background: var(--color-wall); color: var(--color-rubber); border-color: var(--color-wall); }
 
-.eyebrow {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--color-mist);
-}
 
 /* Dark translucent glass (header, panels) */
 .glass {
@@ -104,14 +97,7 @@ body {
   -webkit-backdrop-filter: saturate(140%) blur(14px);
   backdrop-filter: saturate(140%) blur(14px);
 }
-.glass-panel {
-  border-radius: 18px;
-  padding: 22px;
-  background: linear-gradient(180deg, rgb(255 255 255 / .07), rgb(255 255 255 / .02));
-  border: 1px solid rgb(255 255 255 / .12);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 30px 60px -30px rgb(0 0 0 / .6);
-}
-@media (min-width: 768px) { .glass-panel { padding: 28px; } }
+.ruled { border-top: 1px solid rgb(255 255 255 / .22); padding-top: 22px; }
 
 /* ---------- Cinematic stages ---------- */
 /* Film grain (original SVG noise) and a vignette sit under the content. overflow: clip keeps sticky working. */
@@ -168,11 +154,6 @@ body {
   background: radial-gradient(closest-side, rgb(255 170 100 / .38), rgb(255 110 60 / .12) 55%, transparent 100%);
   filter: blur(6px);
 }
-.wheel-glow::after { /* anamorphic flare */
-  content: ''; position: absolute; left: -10%; right: -10%; top: 38%; height: 2px;
-  background: linear-gradient(90deg, transparent, rgb(255 205 160 / .55) 45%, rgb(255 255 255 / .7) 50%, rgb(255 205 160 / .55) 55%, transparent);
-  filter: blur(1px);
-}
 .wheel-contact {
   position: absolute; left: 12%; right: 12%; bottom: -1.5%; height: 7%; z-index: -1;
   background: radial-gradient(closest-side, rgb(0 0 0 / .9), rgb(0 0 0 / .45) 55%, transparent);
@@ -198,14 +179,9 @@ body {
 
 /* Glossy paint drops */
 .paint {
-  background:
-    radial-gradient(circle at 34% 28%, rgb(255 255 255 / .85) 0 7%, rgb(255 255 255 / .25) 18%, transparent 36%),
-    radial-gradient(circle at 50% 120%, rgb(0 0 0 / .5), transparent 62%),
-    var(--swatch);
-  box-shadow: inset 0 -3px 6px rgb(0 0 0 / .35), inset 0 0 0 1px rgb(255 255 255 / .18), 0 4px 10px -4px rgb(0 0 0 / .8);
-  transition: transform 180ms var(--ease-out-soft), box-shadow 180ms;
+  background: linear-gradient(180deg, rgb(255 255 255 / .16), transparent 45%), var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25);
 }
-label:hover > .paint { transform: translateY(-2px); }
 .chip { transition: background-color 160ms, color 160ms, border-color 160ms; }
 
 /* Macro close-ups */
@@ -237,7 +213,6 @@ label:hover > .paint { transform: translateY(-2px); }
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), inset 0 0 40px rgb(0 0 0 / .6);
 }
 @media (min-width: 640px) { .frame { aspect-ratio: 3 / 2; flex-direction: column; justify-content: center; text-align: center; } }
-.frame-no { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; color: var(--stripe); }
 
 .hero-title { text-shadow: 0 2px 30px rgb(0 0 0 / .45); }
 

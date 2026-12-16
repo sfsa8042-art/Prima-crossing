@@ -342,3 +342,24 @@ Kept unchanged: concept banner, noindex, simulated form, verified facts, labelle
 **Verification:** `npm run build` OK; `npm test` **54/54** (the contrast audit needed the placard to declare a solid `background-color` under its gradient). Screenshots: `audit/screenshots/pass-4/` (390, 768, 1440, 1920 top and full; mid-roll; Up close). Pitch screenshots regenerated.
 
 **Open:** independent re-score of pass 4; the mobile sticky wheel panel has a visible edge against the gradient sky (cosmetic).
+
+---
+
+## Pass 5 (operator request: remove patterns that make the site read as machine-made)
+
+Implementer self-review. The impeccable detector (`impeccable detect`, scanning `site/src` and `site/index.html`) reported no findings before or after; it does not judge layout or copy, so a manual review followed.
+
+| Pattern | Change |
+|---|---|
+| Tracked uppercase "eyebrow" labels ("SCOTTSDALE, ARIZONA · …", "UP CLOSE") | Removed |
+| Tricolon headline ("Your color. Your stripe. Rolling on 13s.") and a glowing accent bar | Plain shop headline "Color stripes for 13s and 14s"; bar removed; intro copy no longer repeats the headline |
+| Frosted-glass cards around the picker and the form | Replaced by a single hairline rule |
+| Glossy 3D orb swatches | Flat paint-store chips with a faint sheen |
+| Pill buttons and chips everywhere | Square-cornered (4px), sign-shop style |
+| Numbered 01 / 02 / 03 frames | Numbers removed |
+| Anamorphic lens-flare line | Removed |
+| Placeholder tokens `[[PLACEHOLDER: …]]` | Read as designer notes: "To confirm: …" (still marked with `data-placeholder`, still 15) |
+| Instrument Sans body face (a very common default) | Barlow (OFL, @fontsource/barlow) |
+| Internal process comment in the page source ("B1, Phase 7 step 5") | Removed |
+
+The disclosures are unchanged: concept banner, "(concept)" in the title, "Illustration" labels, demonstration form. Tests 54/54. Screenshots: `audit/screenshots/pass-5/`; pitch screenshots regenerated.

@@ -34,7 +34,7 @@ Focus ring: 3px `--rubber` + 2px wall offset on light; 3px `--wall` on dark.
 
 ### Type
 - Display: **Big Shoulders Display** 800/900 (OFL, Google Fonts, self-hosted via @fontsource) — condensed placard lettering, used large and tight. Sizes and specs ("155/80R13") also set in it.
-- Text: **Instrument Sans** 400/500/600 (OFL, @fontsource).
+- Text: **Barlow** 400/500/600 (OFL, @fontsource). Replaced Instrument Sans in pass 5 (a very common default).
 - Scale (1.333 perfect fourth, base 17px): xs 13 · sm 15 · base 17 · md 22.7 · lg 30.2 · xl 40.3 · 2xl 53.7 · 3xl 71.6 · 4xl 95.4 (clamp on mobile). Display line-height 0.92, tracking −0.01em; body 1.55, measure ≤ 68ch.
 - Sentence case everywhere; no caps eyebrows, no arrow glyphs in buttons.
 
